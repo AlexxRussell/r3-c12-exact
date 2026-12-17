@@ -1,0 +1,36 @@
+{
+  "title": "The Three-Colour Ramsey Number of the Twelve-Cycle: R_3(C_12) = 24",
+  "creators": [
+    {
+      "name": "Russell, Alexander J. D.",
+      "given_name": "Alexander J. D.",
+      "family_name": "Russell",
+      "orcid": "0009-0005-1759-4460"
+    }
+  ],
+  "resource_type": "Publication / Preprint",
+  "version": "1.0.0",
+  "language": "English",
+  "publisher": "Zenodo",
+  "description": "We prove unconditionally that the three-colour Ramsey number of the twelve-cycle is R_3(C_12) = 24, resolving the case k = 6 of Dzido's (2005) conjecture R_3(C_{2k}) = 4k and the corresponding three-colour even-cycle slice of Erdős Problem 555. The proof is completely elementary and regularity-free, avoids SAT/CDCL solvers and million-node colouring searches, and isolates its finite cross-checks into 4,189 distinct indexed profiles verified in under 10 seconds by a standalone Python 3 standard-library suite of 17 scripts. The complete theorem R_3(C_12) = 24 is machine-checked end-to-end in unmodified stock Lean 4.33.1 across 53 source files (189,957 lines) using only the standard axioms (propext, Classical.choice, and Quot.sound), with the section-by-section correspondence, equivalent formal routes, and complete SHA-256 manifest documented in Appendix A.",
+  "keywords": [
+    "Ramsey theory",
+    "multicolour Ramsey number",
+    "even cycles",
+    "twelve-cycle",
+    "Dzido conjecture",
+    "Erdős Problem 555",
+    "Lean 4",
+    "formal verification"
+  ],
+  "licenses": [
+    {
+      "id": "CC-BY-4.0",
+      "scope": "Manuscript and explanatory text"
+    },
+    {
+      "id": "MIT",
+      "scope": "Original source code and verification material"
+    }
+  ]
+}

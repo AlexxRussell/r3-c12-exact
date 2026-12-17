@@ -1,0 +1,43 @@
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+
+'C1.r3_c12_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C1.r3_c12_le_24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C1.r3_c12_eq_24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C1.r3_c12_graphRamsey_eq_24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C1.erdos_555_r3_c12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C1.raw_r3_c12_eq_24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C1.raw_r3_c12_eq_24_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RefereeR3C12.referee_canonical_multicolourRamsey_c12_eq_24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RefereeR3C12.referee_canonical_multicolourGraphRamsey_c12_eq_24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RefereeR3C12.referee_erdos_555_r3_c12_isLeast_24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RefereeR3C12.referee_strict_raw_r3_c12_eq_24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RefereeR3C12.referee_strict_raw_r3_c12_eq_24_add1' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Toolchain and pinned dependency digests
+  Stock lean binary SHA-256            1b370cfcbf44e80d1b004ab1b1ab9a4c73951f9f7c242140bcff9bc577576554
+  Stock leanchecker binary SHA-256     9b9a22ecb11e8e5962ddfa09ed547851e599495e7eeb5eba2ee82ccf5ec930a1
+  mathlib4 commit (tag v4.33.1)        0df444a360eaa60ab8c11dca51a86af692955474
+  batteries commit                     4488d40d070b9700d4d5a6aa342f0d40c31b2a2d
+  formal-conjectures commit            9097e2f90e66d2f6244209cb1c07f7120d17ec53
+  EdgeColouring.lean SHA-256           3cfb94cb7964f8a6b39398e0ccd20c73eb77461f666f4e40a3c72b791669c1eb
+  Ramsey.lean SHA-256                  6e52e0b8c4bb54f0a6dc53035577f48d4866008c7c23151f0ded8f17d4a82a91
+
+Clean-room build and leanchecker replay (17 December 2026, zero prebuilt .oleans)
+  Source files                         53 (2 upstream 190 lines + 49 proof 189,615 lines + 1 export 41 lines + 1 audit 111 lines)
+  Total source lines                   189,957
+  Banned tokens (code and comments)    0
+  set_option overrides in proof files  0 (only pp.all in AuditR3C12 and RefereeAudit)
+  Reflective kernel decide +kernel     38 sites (C12CertTies: 36, C12Placements: 2; 0 axioms added)
+  Compile flags                        -t0 -j2 -DwarningAsError=true (no Lake)
+  Compile 52 modules                   806.60 s (0 errors, 0 warnings)
+  Zero-shadowing audit elaboration     1.07 s (0 errors, 0 warnings)
+  Per-module leanchecker               53/53 PASS (372.46 s)
+  Transitive leanchecker --fresh       AuditR3C12: 294.94 s PASS; RefereeAudit: 307.67 s PASS
+  Total wall time / peak child RSS     1,784.78 s / 7.02 GB
+  Standard axiom reports               12/12 (7 AuditR3C12 + 5 RefereeAudit)
+  pp.all leakage scan (C1. / FC hits)  0 / 0
+
+Recorded output digests
+  Clean-room certification SHA-256     13d2ab17f9727121c645947ef8098ea9f1d9eb9c197102af46603ddd7088c650
+  AuditR3C12 stdout SHA-256            b7b735cd3abe49aa05d42226eec18a1dba071d106d0258db7c12c915b9092944
+  PP_ALL_TRANSCRIPT.txt SHA-256        b441a99a50a04881905eaa460c327b24dac88a58ccf469d72c2e0278873f3fdb
