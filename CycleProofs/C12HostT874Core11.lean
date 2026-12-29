@@ -41,8 +41,8 @@ private lemma core11_cycle_rotate [DecidableEq V] {G : SimpleGraph V} {H : Finse
     fun i => hCmem _, fun i => ?_, ?_⟩
   · have hstep := hCadj ⟨(r + i.val) % 11, Nat.mod_lt _ (by decide)⟩
     have hEq : ((r + i.val) % 11 + 1) % 11 = (r + (i.val + 1) % 11) % 11 := by omega
-    convert hstep using 2
-    exact Fin.ext hEq.symm
+    convert hstep using 2 <;>
+      exact Fin.ext hEq.symm
   · ext z
     simp only [mem_image, mem_univ, true_and]
     constructor
@@ -68,8 +68,8 @@ private lemma core11_cycle_reverse [DecidableEq V] {G : SimpleGraph V} {H : Fins
   · have hnext : ((11 - (i.val + 1) % 11) % 11 + 1) % 11 = (11 - i.val) % 11 := by
       have hi := i.isLt; omega
     have hstep := (hCadj ⟨(11 - (i.val + 1) % 11) % 11, Nat.mod_lt _ (by decide)⟩).symm
-    convert hstep using 2
-    exact Fin.ext hnext.symm
+    convert hstep using 2 <;>
+      exact Fin.ext hnext.symm
   · ext z
     simp only [mem_image, mem_univ, true_and]
     constructor
@@ -208,7 +208,7 @@ private lemma core11_no_prefix_link [DecidableEq V]
             have hv1 := h2a (by omega) (by omega)
             have hv2 := h2b (by omega) (by omega)
             have hstep := (hCadj r2).symm
-            convert hstep using 2; apply Fin.ext; dsimp only; omega
+            convert hstep using 2 <;> (apply Fin.ext; dsimp only; omega)
           · by_cases hkm : k.val < m
             · obtain ⟨r1, hr1, _, h2a, _⟩ := hD_idx k hk0
               obtain ⟨r2, hr2, _, _, h3b⟩ := hD_idx kn (by omega)
@@ -223,7 +223,7 @@ private lemma core11_no_prefix_link [DecidableEq V]
               have hv1 := h3a (by omega)
               have hv2 := h3b (by omega)
               have hstep := hCadj r1
-              convert hstep using 2; apply Fin.ext; dsimp only; omega
+              convert hstep using 2 <;> (apply Fin.ext; dsimp only; omega)
   have hxD : x ∈ univ.image D := mem_image.mpr ⟨⟨0, by omega⟩, mem_univ _, by dsimp only [D]; rfl⟩
   exact core11_contra_of_cycle_with_ext ctx hdel4 hPmin hP11 hLlo hDinj hDmem hDadj hxNP hxD
 
@@ -385,7 +385,7 @@ private lemma core11_ext_contacts_dist_ge3 [DecidableEq V]
               dsimp only [D]; rw [dite_eq_right (by omega), dite_eq_right (by omega)]; congr 1; apply Fin.ext; dsimp only; omega
             rw [h1a, h2a]
             have hstep := hRadj ⟨k.val - 1, by omega⟩
-            convert hstep using 2; apply Fin.ext; dsimp only; omega
+            convert hstep using 2 <;> (apply Fin.ext; dsimp only; omega)
     exact ctx.hshortG 12 le_rfl ⟨D, hDinj, hDmem, hDadj⟩
   have hno_gap2 : ∀ (u v : Fin 11), cycFwd 11 u v = 2 → G.Adj x (C u) → G.Adj x (C v) → False := by
     intro u v hf hxu hxv
@@ -601,28 +601,28 @@ private lemma core11_ext_deg_le_two [DecidableEq V]
     have haL := a.isLt; have hbL := b.isLt; have hcL := c'.isLt
     by_cases h12 : b.val - a.val = 3 ∧ c'.val - b.val = 3
     · exact ⟨a.val, by simpa [Nat.mod_eq_of_lt haL] using hga,
-        by convert hgb using 2; apply Fin.ext; dsimp only; omega,
-        Or.inr (by convert hgc using 2; apply Fin.ext; dsimp only; omega)⟩
+        by convert hgb using 2 <;> (apply Fin.ext; dsimp only; omega),
+        Or.inr (by convert hgc using 2 <;> (apply Fin.ext; dsimp only; omega))⟩
     · by_cases h23 : c'.val - b.val = 3 ∧ 11 + a.val - c'.val = 3
       · exact ⟨b.val, by simpa [Nat.mod_eq_of_lt hbL] using hgb,
-          by convert hgc using 2; apply Fin.ext; dsimp only; omega,
-          Or.inr (by convert hga using 2; apply Fin.ext; dsimp only; omega)⟩
+          by convert hgc using 2 <;> (apply Fin.ext; dsimp only; omega),
+          Or.inr (by convert hga using 2 <;> (apply Fin.ext; dsimp only; omega))⟩
       · by_cases h31 : 11 + a.val - c'.val = 3 ∧ b.val - a.val = 3
         · exact ⟨c'.val, by simpa [Nat.mod_eq_of_lt hcL] using hgc,
-            by convert hga using 2; apply Fin.ext; dsimp only; omega,
-            Or.inr (by convert hgb using 2; apply Fin.ext; dsimp only; omega)⟩
+            by convert hga using 2 <;> (apply Fin.ext; dsimp only; omega),
+            Or.inr (by convert hgb using 2 <;> (apply Fin.ext; dsimp only; omega))⟩
         · -- Unique 3-gap, the other two are both `4`!
           by_cases h1 : b.val - a.val = 3
           · exact ⟨a.val, by simpa [Nat.mod_eq_of_lt haL] using hga,
-              by convert hgb using 2; apply Fin.ext; dsimp only; omega,
-              Or.inl (by convert hgc using 2; apply Fin.ext; dsimp only; omega)⟩
+              by convert hgb using 2 <;> (apply Fin.ext; dsimp only; omega),
+              Or.inl (by convert hgc using 2 <;> (apply Fin.ext; dsimp only; omega))⟩
           · by_cases h2 : c'.val - b.val = 3
             · exact ⟨b.val, by simpa [Nat.mod_eq_of_lt hbL] using hgb,
-                by convert hgc using 2; apply Fin.ext; dsimp only; omega,
-                Or.inl (by convert hga using 2; apply Fin.ext; dsimp only; omega)⟩
+                by convert hgc using 2 <;> (apply Fin.ext; dsimp only; omega),
+                Or.inl (by convert hga using 2 <;> (apply Fin.ext; dsimp only; omega))⟩
             · exact ⟨c'.val, by simpa [Nat.mod_eq_of_lt hcL] using hgc,
-                by convert hga using 2; apply Fin.ext; dsimp only; omega,
-                Or.inl (by convert hgb using 2; apply Fin.ext; dsimp only; omega)⟩
+                by convert hga using 2 <;> (apply Fin.ext; dsimp only; omega),
+                Or.inl (by convert hgb using 2 <;> (apply Fin.ext; dsimp only; omega))⟩
   obtain ⟨r, hx0, hx3, hx67⟩ := hrot_case
   obtain ⟨hRinj, hRmem, hRadj, hRimg⟩ := core11_cycle_rotate hCinj hCmem hCadj r
   let C' : Fin 11 → V := fun i => C ⟨(r + i.val) % 11, Nat.mod_lt _ (by decide)⟩

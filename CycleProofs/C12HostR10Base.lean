@@ -559,7 +559,7 @@ lemma apI_rev [DecidableEq β] {R : α → β → Prop} {s : ℕ} (P : AltPath6 
     apI (apRev P) = apI P := by
   ext b; simp only [apI, mem_image, mem_univ, true_and, apRev]
   exact ⟨fun ⟨r, hr⟩ => ⟨_, hr⟩, fun ⟨r, hr⟩ => ⟨⟨s - 1 - r.val, by omega⟩, by
-    convert hr using 2; exact Fin.ext (by dsimp only; have := r.isLt; omega)⟩⟩
+    convert hr using 2 <;> exact Fin.ext (by dsimp only; have := r.isLt; omega)⟩⟩
 
 lemma apI_revPrefix [DecidableEq β] {R : α → β → Prop} {s : ℕ} (P : AltPath6 R s)
     (i : Fin (s + 1)) (hi : i.val < s) (hR0 : R (P.x ⟨0, Nat.zero_lt_succ s⟩) (P.y ⟨i.val, hi⟩)) :
@@ -635,7 +635,7 @@ lemma apDisjoint_ext [Fintype β] [DecidableEq α] [DecidableEq β]
     dsimp only [P2, apRevSuffix, apRev, apRevPrefix]
     have h1 : s - 0 = s := Nat.sub_zero s
     rw [dite_eq_right (by omega)]
-    convert hP1_0 using 2; exact Fin.ext (by dsimp only; omega)
+    convert hP1_0 using 2 <;> exact Fin.ext (by dsimp only; omega)
   have hP2_s : P2.x ⟨s, Nat.lt_succ_self s⟩ = P.x j := by
     dsimp only [P2, apRevSuffix, apRev, apRevPrefix]
     rw [dite_eq_left (by omega)]
@@ -709,7 +709,7 @@ private lemma extend_cycle_with_fresh [DecidableEq α] [DecidableEq β]
             have hidx : (⟨(s + 1) % (s + 1), Nat.mod_lt _ (by omega)⟩ : Fin (s + 1)) = ⟨0, by omega⟩ :=
               Fin.ext (by dsimp only; exact hmod)
             rw [hidx] at hstep
-            convert hstep using 2; exact Fin.ext (by dsimp only; omega)
+            convert hstep using 2 <;> exact Fin.ext (by dsimp only; omega)
           · rw [dite_eq_right h1]
             have hstep := (hcyc ⟨s + 1 - i.val, by omega⟩).2
             have hmod : (s + 1 - i.val + 1) % (s + 1) = s + 2 - i.val := by
@@ -723,7 +723,7 @@ private lemma extend_cycle_with_fresh [DecidableEq α] [DecidableEq β]
         · rw [dite_eq_right (by omega), dite_eq_left (by omega), dite_eq_left h0]; exact (hcyc ⟨0, by omega⟩).1
         · rw [dite_eq_right (by omega), dite_eq_right (by omega), dite_eq_right h0]
           have hstep := (hcyc ⟨s + 1 - i.val, by omega⟩).1
-          convert hstep using 2; exact Fin.ext (by dsimp only; omega)
+          convert hstep using 2 <;> exact Fin.ext (by dsimp only; omega)
       refine ⟨⟨qx, qy, hqx, hqy, hqL, hqR⟩, ⟨⟨1, by omega⟩, by simp, by dsimp only; omega, by simp [qx]⟩, fun i => by
         dsimp only [qx]; split_ifs <;> [exact Or.inl rfl; exact Or.inr ⟨_, rfl⟩; exact Or.inr ⟨_, rfl⟩]⟩
     · -- `m.val ≥ 1`: path `r - cy m - cx (m+1) - cy (m+1) - ... - cx 0 - ... - cx m`!
@@ -822,7 +822,7 @@ private lemma extend_cycle_with_fresh [DecidableEq α] [DecidableEq β]
           rw [hidx]; exact hCw
         · rw [dite_eq_right (by omega), dite_eq_right h0]
           have hstep := (hcyc ⟨(s + 2 - i.val) % (s + 1), Nat.mod_lt _ (by omega)⟩).1
-          convert hstep using 2; exact Fin.ext (by dsimp only; congr 1; omega)
+          convert hstep using 2 <;> exact Fin.ext (by dsimp only; congr 1; omega)
       refine ⟨⟨qx, qy, hqx, hqy, hqL, hqR⟩, ⟨⟨2, by omega⟩, by simp, by dsimp only; omega, ?_⟩, fun i => by
         dsimp only [qx]; split_ifs <;> [exact Or.inl rfl; exact Or.inr ⟨_, rfl⟩]⟩
       dsimp only [qx]; rw [dite_eq_right (by simp)]; congr 1; apply Fin.ext; dsimp only
@@ -1066,7 +1066,7 @@ lemma max_good_path_no_close [Fintype α] [DecidableEq α] [Fintype β] [Decidab
     have hrotX_inj : Function.Injective rotX := Q.hx.comp (fin_add_mod_inj (s + 1) k0.val (by omega))
     have hrotY_inj : Function.Injective rotY := hcy.comp (fin_add_mod_inj (s + 1) k0.val (by omega))
     have hrot0 : rotX ⟨0, by omega⟩ = none := by
-      dsimp only [rotX]; convert hk0 using 2; exact Fin.ext (by dsimp only; rw [Nat.add_zero, Nat.mod_eq_of_lt k0.isLt])
+      dsimp only [rotX]; convert hk0 using 2 <;> exact Fin.ext (by dsimp only; rw [Nat.add_zero, Nat.mod_eq_of_lt k0.isLt])
     have hrot_cyc : ∀ i : Fin (s + 1), R' (rotX i) (rotY i) ∧
         R' (rotX ⟨(i.val + 1) % (s + 1), Nat.mod_lt _ (by omega)⟩) (rotY i) := by
       intro i; dsimp only [rotX, rotY]
@@ -1522,7 +1522,7 @@ private lemma classify_spanning_empty_inter [Fintype α] [DecidableEq α] [Finty
         by_cases hlt : d - 1 < i.val
         · have hQ := hDQ_mem ⟨i.val - 1 - (d - 1), by omega⟩ (by dsimp only; omega)
           dsimp only [Q, apRevPrefix] at hQ; rw [dite_eq_left (by omega)] at hQ
-          convert hQ using 2; exact Fin.ext (by dsimp only; omega)
+          convert hQ using 2 <;> exact Fin.ext (by dsimp only; omega)
         · have hQ := hDQ_mem ⟨d - 1, by omega⟩ (by dsimp only; omega)
           dsimp only [Q, apRevPrefix] at hQ; rw [dite_eq_right (by omega)] at hQ; exact hQ
       · rcases mem_union.mp hbY1 with hbA | hbI
@@ -1533,7 +1533,7 @@ private lemma classify_spanning_empty_inter [Fintype α] [DecidableEq α] [Finty
           by_cases hlt : r.val < i.val
           · have hQ := hDQ_mem ⟨i.val - 1 - r.val, by omega⟩ (by dsimp only; omega)
             dsimp only [Q, apRevPrefix] at hQ; rw [dite_eq_left (by omega)] at hQ
-            convert hQ using 2; exact Fin.ext (by dsimp only; omega)
+            convert hQ using 2 <;> exact Fin.ext (by dsimp only; omega)
           · have hQ := hDQ_mem r (by omega)
             dsimp only [Q, apRevPrefix] at hQ; rw [dite_eq_right hlt] at hQ; exact hQ
     exact (eq_of_subset_of_card_le hsub (by rw [card_insert_of_notMem hzNot1, hY1_card, ← h0', hSQ.2.2.2.2.1])).symm
@@ -1605,7 +1605,7 @@ private lemma classify_spanning_empty_inter [Fintype α] [DecidableEq α] [Finty
           · have hj5 := j.isLt
             have hQ := hEQ_mem ⟨j.val + 4 - r.val, by have := r.isLt; omega⟩ (by dsimp only; have := r.isLt; omega)
             rw [hQy_ge ⟨j.val + 4 - r.val, by have := r.isLt; omega⟩ (by dsimp only; have := r.isLt; omega)] at hQ
-            convert hQ using 2; exact Fin.ext (by dsimp only; have := r.isLt; omega)
+            convert hQ using 2 <;> exact Fin.ext (by dsimp only; have := r.isLt; omega)
     exact (eq_of_subset_of_card_le hsub (by rw [card_insert_of_notMem hzNot2, hY2_card, ← h5', hSQ.2.2.2.2.2])).symm
   exact ⟨Y1, Y2, z, X1, X2, hY1_card, hY2_card, hDY12, hzNot1, hzNot2, hDX, hUX, hX1_ne, hX2_ne, hX1_eq, hX2_eq⟩
 

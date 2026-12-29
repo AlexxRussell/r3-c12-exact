@@ -100,7 +100,7 @@ private lemma trace_functional_path [DecidableEq V] {G : SimpleGraph V} {S T : F
         have hprev : D (pref[pref.length - 2]'(by omega)) (pref.getLast hne) := by
           rw [List.getLast_eq_getElem]
           have := hD (pref.length - 2) (by omega)
-          convert this using 2; omega
+          convert this using 2 <;> omega
         obtain ⟨v, hv⟩ := hD_step (pref.getLast hne) (hmem _ (List.getLast_mem hne)) ⟨_, hprev⟩ hnotT
         have hvS : v ∈ S := (hD_adj _ _ hv).2.1
         have hfull : pref.toFinset = S := eq_of_subset_of_card_le
@@ -129,7 +129,7 @@ private lemma trace_functional_path [DecidableEq V] {G : SimpleGraph V} {S T : F
       · have hprev : D (pref[pref.length - 2]'(by omega)) (pref.getLast hne) := by
           rw [List.getLast_eq_getElem]
           have := hD (pref.length - 2) (by omega)
-          convert this using 2; omega
+          convert this using 2 <;> omega
         obtain ⟨v, hv⟩ := hD_step (pref.getLast hne) (hmem _ (List.getLast_mem hne)) ⟨_, hprev⟩ hlast_T
         have hv_not_pref : v ∉ pref := by
           intro hvpref
@@ -1189,7 +1189,7 @@ theorem port_component_classification [DecidableEq V] {G : SimpleGraph V}
       have hpen_adj : G.Adj pen (Pz.getLast hPzne) := by
         rw [List.getLast_eq_getElem]
         have hst := List.isChain_iff_getElem.mp hPzsp.2 (Pz.length - 2) (by omega)
-        convert hst using 2; omega
+        convert hst using 2 <;> omega
       rcases mem_insert.mp hPzlast with hlast_u | hlast_v
       · rw [hlast_u] at hpen_adj
         exact ⟨pen, u, v, hpenJ, huJ, hvJ, fun h => hpen_not_uv (by rw [h]; exact mem_insert_of_mem (mem_singleton_self v)),
@@ -1229,7 +1229,7 @@ theorem port_component_classification [DecidableEq V] {G : SimpleGraph V}
     have hpen_adj : G.Adj pen (P.getLast hPne) := by
       rw [List.getLast_eq_getElem]
       have hst := List.isChain_iff_getElem.mp hPsp.2 (P.length - 2) (by omega)
-      convert hst using 2; omega
+      convert hst using 2 <;> omega
     simp only [mem_insert, mem_singleton] at hPlast
     rcases hPlast with h1 | h1 | h1
     · rw [h1] at hpen_adj
@@ -1250,7 +1250,7 @@ theorem port_component_classification [DecidableEq V] {G : SimpleGraph V}
           have hv := congrArg (Fin.val : Fin P.length → ℕ) hinj; dsimp only at hv; omega
         have hpen2_adj : G.Adj pen2 pen := by
           have hst := List.isChain_iff_getElem.mp hPsp.2 (P.length - 3) (by omega)
-          convert hst using 2; omega
+          convert hst using 2 <;> omega
         exact (hno_P4 pen2 pen c a hpen2J hpenJ hcJ haJ
           (by simp [hpen2_ne_pen, hpen2_ne_c, hpen2_ne_a, hpen_ne_c, hpen_ne_a, hac.ne.symm])
           hpen2_adj hpen_adj hac.symm).elim
@@ -1723,7 +1723,7 @@ private lemma exists_minimal_cut_side_in [DecidableEq V] {G : SimpleGraph V} {H 
     have hpen_adj : G.Adj pen (P.getLast hPne) := by
       rw [List.getLast_eq_getElem]
       have hst := List.isChain_iff_getElem.mp hPsp.2 (P.length - 2) (by omega)
-      convert hst using 2; omega
+      convert hst using 2 <;> omega
     have hlast_eq_z : P.getLast hPne = z := by
       by_contra hnez
       exact hAcut pen hpenA (P.getLast hPne)
@@ -2494,7 +2494,7 @@ theorem deg4_deletion_exterior_classification [DecidableEq V] {G : SimpleGraph V
       have hpen_adj : G.Adj pen (P1.getLast hP1ne) := by
         rw [List.getLast_eq_getElem]
         have hst := List.isChain_iff_getElem.mp hP1sp.2 (P1.length - 2) (by omega)
-        convert hst using 2; omega
+        convert hst using 2 <;> omega
       exact hAcut (P1.getLast hP1ne) hlastA pen
         (mem_sdiff.mpr ⟨mem_erase.mpr ⟨fun h => hpenND (h ▸ mem_insert_self _ _), hpenH⟩,
           fun h => hpenND (mem_insert_of_mem h)⟩) hpen_adj.symm
@@ -2561,7 +2561,7 @@ theorem deg4_deletion_exterior_classification [DecidableEq V] {G : SimpleGraph V
           have hpen_adj : G.Adj pen (Pz.getLast hPzne) := by
             rw [List.getLast_eq_getElem]
             have hst := List.isChain_iff_getElem.mp hPzsp.2 (Pz.length - 2) (by omega)
-            convert hst using 2; omega
+            convert hst using 2 <;> omega
           have hlast_z : Pz.getLast hPzne = z := by
             by_contra hnez
             exact hAcut pen hpenA (Pz.getLast hPzne)
@@ -3602,7 +3602,7 @@ private lemma five_ports_normalize {c : ℕ} (hc : c = 10 ∨ c = 11) {Uidx : Fi
           have hval : ((y.val + (c - k % c)) % c + k) % c = y.val := by
             rw [Nat.mod_add_mod, show y.val + (c - k % c) + k = y.val + c * (k / c + 1) by rw [Nat.mul_add, Nat.mul_one]; omega,
               Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt y.isLt]
-          convert hy using 1; exact Fin.ext hval
+          convert hy using 1 <;> exact Fin.ext hval
         · apply Fin.ext; dsimp only
           have hk_lt : k % c < c := Nat.mod_lt k (by omega)
           have hq : k = c * (k / c) + k % c := (Nat.div_add_mod k c).symm
@@ -4102,7 +4102,7 @@ private lemma s3_normalized_prohibitions [DecidableEq V] {G : SimpleGraph V} {S 
       exact hlast_x (this.symm.trans hget)
     have hadj : G.Adj x (P[k - 1]'(by omega)) := by
       have hst := List.isChain_iff_getElem.mp hPsp.2 (k - 1) (by omega)
-      have hEq : P[k - 1 + 1]'(by omega) = x := by convert hget using 2; omega
+      have hEq : P[k - 1 + 1]'(by omega) = x := by convert hget using 2 <;> omega
       rw [hEq] at hst; exact hst.symm
     have hprev_NU : P[k - 1]'(by omega) ∉ U := by
       by_cases hk1 : k = 1
@@ -4955,7 +4955,7 @@ private lemma s3_long_gap_component [DecidableEq V] {G : SimpleGraph V} {S : Fin
         have ⟨_, _, hres⟩ := h3_gp' ⟨9, by omega⟩ j (by simp) (by rcases hjP with h | h | h | h <;> simp [h])
           [C' ⟨9, by omega⟩, C ⟨10, by omega⟩, C' j] hPsp hPmem (by simp) (List.cons_ne_nil _ _) rfl rfl hPint
         rcases hres with ⟨_, h0⟩ | ⟨h10, _⟩ <;> dsimp only at * <;> omega
-      · rintro rfl; convert hCadj ⟨10, by omega⟩ using 2; exact Fin.ext (by dsimp only)
+      · rintro rfl; convert hCadj ⟨10, by omega⟩ using 2 <;> exact Fin.ext (by dsimp only)
     refine ⟨hJ3, C ⟨9, by omega⟩, h9J, C ⟨0, by omega⟩, mem_insert_self _ _, ?_, ?_, ?_⟩
     · intro u hu
       have hu9 := (mem_erase.mp hu).1; have huJ := mem_of_mem_erase hu
@@ -6411,11 +6411,11 @@ private lemma s4_case_z10_c11 [DecidableEq V] {G : SimpleGraph V} [DecidableRel 
       have := cycDist_le_cycFwd i ⟨0, by omega⟩; omega
     have hne4 : i.val ≠ 4 := fun h4 => by
       have h4mem : (⟨((⟨2, by omega⟩ : Fin 11).val + 2) % 11, Nat.mod_lt _ (by omega)⟩ : Fin 11) ∈ Nw' := by
-        convert hiN using 1; apply Fin.ext; dsimp only; omega
+        convert hiN using 1 <;> (apply Fin.ext; dsimp only; omega)
       exact hex_other2 ⟨2, by omega⟩ h2_Nw' (by dsimp only; omega) h4mem
     have hne9 : i.val ≠ 9 := fun h9 => by
       have h9mem : (⟨(i.val + 2) % 11, Nat.mod_lt _ (by omega)⟩ : Fin 11) ∈ Nw' := by
-        convert h0_Nw' using 1; apply Fin.ext; dsimp only; omega
+        convert h0_Nw' using 1 <;> (apply Fin.ext; dsimp only; omega)
       exact hex_other2 i hiN (by omega) h9mem
     have := i.isLt; omega
   have hrem2 : ((Nw'.erase ⟨0, by omega⟩).erase ⟨2, by omega⟩).card = 2 := by
@@ -7083,7 +7083,7 @@ private lemma s4_case_z11 [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Ad
   have hC'mem : ∀ i, C' i ∈ S := fun i => hC0mem _
   have hC'adj : ∀ i : Fin 11, G.Adj (C' i) (C' ⟨(i.val + 1) % 11, Nat.mod_lt _ (by omega)⟩) := fun i => by
     have h := hC0adj ⟨i.val, by omega⟩
-    convert h using 2; apply Fin.ext; dsimp only; rw [hfl4_11]
+    convert h using 2 <;> (apply Fin.ext; dsimp only; rw [hfl4_11])
   have hC'img : Finset.univ.image C' = chains4.flatten.toFinset := by
     rw [← hC0set]; ext v; simp only [mem_image, mem_univ, true_and, C']
     constructor

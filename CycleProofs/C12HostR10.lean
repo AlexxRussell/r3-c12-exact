@@ -1176,7 +1176,7 @@ private lemma host_R10_nonsplit_ten_path [Fintype V] [DecidableEq V]
     have hbp : HasBipPath (fun (p : P) (y : Y) => R.Adj p.1 y.1) 5 y1 y2 := by
       refine ⟨xs', ys', fun a b h => Fin.ext (by have := congrArg Fin.val (hxs h); dsimp only at this; exact this),
         fun a b h => Fin.ext (by have := congrArg Fin.val (hys h); dsimp only at this; exact this),
-        hy0, by convert hy5 using 2; exact Fin.ext (by dsimp only; omega),
+        hy0, by convert hy5 using 2 <;> exact Fin.ext (by dsimp only; omega),
         fun i => ⟨hFR _ _ (hinc ⟨i.val, by omega⟩).1, hFR _ _ (hinc ⟨i.val, by omega⟩).2⟩⟩
     have hpath := hasPathIn_of_bipPath hDPY hbp
     have hqNot : q ∉ P ∪ Y := by
@@ -1230,7 +1230,7 @@ private lemma host_R10_nonsplit_ten_path [Fintype V] [DecidableEq V]
     exact ⟨fun i => xs ⟨i.val, by omega⟩, fun i => ys ⟨i.val, by omega⟩,
       fun a b h => Fin.ext (by have := congrArg Fin.val (hxs h); dsimp only at this; exact this),
       fun a b h => Fin.ext (by have := congrArg Fin.val (hys h); dsimp only at this; exact this),
-      hy0, by convert hy5 using 2; exact Fin.ext (by dsimp only; omega),
+      hy0, by convert hy5 using 2 <;> exact Fin.ext (by dsimp only; omega),
       fun i => ⟨(mem_filter.mp (hinc ⟨i.val, by omega⟩).1).2, (mem_filter.mp (hinc ⟨i.val, by omega⟩).2).2⟩⟩
 
 end R10TenPath

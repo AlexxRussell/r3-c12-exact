@@ -3789,10 +3789,10 @@ theorem exists_skel4_of_four_ports [DecidableEq V] {G : SimpleGraph V} {B : Fins
       cases rev <;> rfl
     rw [hcyc'_val]
     rcases hidx with h | h | h | h
-    · convert ha0 using 2; exact Fin.ext h
-    · convert ha1 using 2; exact Fin.ext h
-    · convert ha2 using 2; exact Fin.ext h
-    · convert ha3 using 2; exact Fin.ext h
+    · convert ha0 using 2 <;> exact Fin.ext h
+    · convert ha1 using 2 <;> exact Fin.ext h
+    · convert ha2 using 2 <;> exact Fin.ext h
+    · convert ha3 using 2 <;> exact Fin.ext h
   have hsk : IsSkel4 G B id φ := by
     refine ⟨hφ_inj, fun i => by dsimp only [φ]; split_ifs; exact hcyc'_mem _; exact hxB, ?_⟩
     intro a b hadj_b
@@ -3824,8 +3824,8 @@ theorem exists_skel4_of_four_ports [DecidableEq V] {G : SimpleGraph V} {B : Fins
               | true => rw [hc2'] at h2; dsimp only at h2; have htop := Nat.eq_of_beq_eq_true hc2'; rw [nat_add_eq] at htop; rw [show b.val + 1 = c by omega, Nat.mod_self]; exact h2
               | false => rw [hc2'] at h2; dsimp only at h2; have hne := nat_ne_of_beq_false hc2'; rw [nat_add_eq] at h2 hne; rw [Nat.mod_eq_of_lt (by omega)]; exact h2
           rcases hstep with h1 | h2
-          · convert hcyc'_adj ⟨a.val, by omega⟩ using 2; exact Fin.ext h1.symm
-          · convert (hcyc'_adj ⟨b.val, by omega⟩).symm using 2; exact Fin.ext h2.symm
+          · convert hcyc'_adj ⟨a.val, by omega⟩ using 2 <;> exact Fin.ext h1.symm
+          · convert (hcyc'_adj ⟨b.val, by omega⟩).symm using 2 <;> exact Fin.ext h2.symm
     | false =>
       rw [hcs] at hadj_b; dsimp only at hadj_b
       cases hac : Nat.beq a.val id.c with
@@ -3952,17 +3952,17 @@ theorem exists_skel3_of_three_ports [DecidableEq V] {G : SimpleGraph V} {B : Fin
             by cases rev <;> exact Nat.mod_lt _ (by omega)⟩ := by cases rev <;> rfl
       rw [hval]
       rcases hidx with h | h | h
-      · convert hxa0 using 2; exact Fin.ext h
-      · convert hxa1 using 2; exact Fin.ext h
-      · convert hxa2 using 2; exact Fin.ext h
+      · convert hxa0 using 2 <;> exact Fin.ext h
+      · convert hxa1 using 2 <;> exact Fin.ext h
+      · convert hxa2 using 2 <;> exact Fin.ext h
     · have hval : cyc' ⟨p, by omega⟩ =
           cyc ⟨if rev then (r + (c - p) % c) % c else (r + p) % c,
             by cases rev <;> exact Nat.mod_lt _ (by omega)⟩ := by cases rev <;> rfl
       rw [hval]
       rcases hidx with h | h | h
-      · convert hya0 using 2; exact Fin.ext h
-      · convert hya1 using 2; exact Fin.ext h
-      · convert hya2 using 2; exact Fin.ext h
+      · convert hya0 using 2 <;> exact Fin.ext h
+      · convert hya1 using 2 <;> exact Fin.ext h
+      · convert hya2 using 2 <;> exact Fin.ext h
   have hsk : IsSkel3 G B id φ := by
     refine ⟨hφ_inj, fun i => by dsimp only [φ]; split_ifs; exact hcyc'_mem _; exact hxB; exact hyB, ?_⟩
     intro a b hadj_b
@@ -3994,8 +3994,8 @@ theorem exists_skel3_of_three_ports [DecidableEq V] {G : SimpleGraph V} {B : Fin
               | true => rw [hc2'] at h2; dsimp only at h2; have htop := Nat.eq_of_beq_eq_true hc2'; rw [nat_add_eq] at htop; rw [show b.val + 1 = c by omega, Nat.mod_self]; exact h2
               | false => rw [hc2'] at h2; dsimp only at h2; have hne := nat_ne_of_beq_false hc2'; rw [nat_add_eq] at h2 hne; rw [Nat.mod_eq_of_lt (by omega)]; exact h2
           rcases hstep with h1 | h2
-          · convert hcyc'_adj ⟨a.val, by omega⟩ using 2; exact Fin.ext h1.symm
-          · convert (hcyc'_adj ⟨b.val, by omega⟩).symm using 2; exact Fin.ext h2.symm
+          · convert hcyc'_adj ⟨a.val, by omega⟩ using 2 <;> exact Fin.ext h1.symm
+          · convert (hcyc'_adj ⟨b.val, by omega⟩).symm using 2 <;> exact Fin.ext h2.symm
     | false =>
       rw [hcs] at hadj_b; dsimp only at hadj_b
       cases hac : Nat.beq a.val id.c with

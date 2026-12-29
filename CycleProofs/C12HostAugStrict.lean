@@ -3745,7 +3745,7 @@ private lemma extend_bip_cycle_with_fresh {α β : Type*} [DecidableEq α] [Deci
     · intro i; dsimp only [qx, qy]
       by_cases h0 : i.val = 0
       · rw [dite_eq_right (by omega), dite_eq_left h0]
-        convert hCw using 2; exact Fin.ext (by dsimp only; omega)
+        convert hCw using 2 <;> exact Fin.ext (by dsimp only; omega)
       · rw [dite_eq_right (by omega), dite_eq_right h0]
         have hst := (hcyc ⟨i.val - 1, by have := i.isLt; omega⟩).2
         have hidx : (⟨(i.val - 1 + 1) % (s + 1), Nat.mod_lt _ (by omega)⟩ : Fin (s + 1)) = ⟨i.val, i.isLt⟩ := by
@@ -7351,7 +7351,7 @@ theorem aug_strict_le_four {V : Type*} [Fintype V] [DecidableEq V]
   ext r
   simp only [Finset.mem_filter]
   constructor <;> rintro ⟨hr, h5⟩ <;> refine ⟨hr, ?_⟩
-  · convert h5 using 2; ext a; simp
-  · convert h5 using 2; ext a; simp
+  · convert h5 using 2 <;> (ext a; simp)
+  · convert h5 using 2 <;> (ext a; simp)
 
 end C1

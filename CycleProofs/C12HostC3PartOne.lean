@@ -1106,7 +1106,7 @@ lemma TPath.card_E [DecidableEq β] {R : α → β → Prop} {s : ℕ} (P : TPat
     obtain ⟨hbI, hRb⟩ := mem_filter.mp hb
     obtain ⟨r, _, rfl⟩ := mem_image.mp hbI
     refine ⟨⟨r.val + 1, by omega⟩, mem_filter.mpr ⟨mem_univ _, ⟨by dsimp only; omega, ?_⟩⟩, ?_⟩
-    · convert hRb using 2; exact Fin.ext (by dsimp only; omega)
+    · convert hRb using 2 <;> exact Fin.ext (by dsimp only; omega)
     · rw [dite_eq_left (by dsimp only; omega)]; rfl
 
 lemma TPath.zero_mem_D {R : α → β → Prop} {s : ℕ} (P : TPath R s) :
@@ -1402,7 +1402,7 @@ lemma TPath.ext_disjoint_ends [Fintype α] [DecidableEq α] [Fintype β] [Decida
           · rw [dite_eq_left hk0]
             have hm : (r0.val + k.val) % (s + 1) = r0.val := by rw [hk0, Nat.add_zero, Nat.mod_eq_of_lt (by have := r0.isLt; omega)]
             rw [dite_eq_left (by rw [hm]; exact r0.isLt)]
-            convert hwa using 2; exact Fin.ext (by dsimp only; exact hm)
+            convert hwa using 2 <;> exact Fin.ext (by dsimp only; exact hm)
           · rw [dite_eq_right hk0]
             by_cases hlt : (r0.val + k.val) % (s + 1) < s
             · rw [dite_eq_left hlt]; exact P.hL ⟨(r0.val + k.val) % (s + 1), hlt⟩
@@ -2973,7 +2973,7 @@ lemma transpose9_case_two_wings [Fintype α] [DecidableEq α] [Fintype β] [Deci
           · obtain ⟨_, hRq⟩ := (mem_filter.mp (hQD_seg ⟨i.val - 1 - r.val, by omega⟩ (by have := (hD_seg i).mp hi; dsimp only; omega))).2
             rw [P0.revPrefix_x0] at hRq; dsimp only [Q, TPath.revPrefix] at hRq
             rw [dite_eq_left (by omega)] at hRq
-            convert hRq using 2; exact Fin.ext (by dsimp only; omega)
+            convert hRq using 2 <;> exact Fin.ext (by dsimp only; omega)
           · obtain ⟨_, hRq⟩ := (mem_filter.mp (hQD_seg ⟨r.val, by omega⟩ (by dsimp only; omega))).2
             rw [P0.revPrefix_x0] at hRq; dsimp only [Q, TPath.revPrefix] at hRq
             rw [dite_eq_right (by omega)] at hRq; exact hRq
@@ -3025,7 +3025,7 @@ lemma transpose9_case_two_wings [Fintype α] [DecidableEq α] [Fintype β] [Deci
         rw [P0.revSuffix_xlast] at hRq
         unfold Q TPath.revSuffix at hRq; dsimp only [TPath.reverse, TPath.revPrefix] at hRq
         rw [dite_eq_right (by have := j.isLt; omega)] at hRq
-        convert hRq using 2; exact Fin.ext (by dsimp only; omega)
+        convert hRq using 2 <;> exact Fin.ext (by dsimp only; omega)
       · rcases mem_union.mp hbW2 with hbO | hbI2
         · rw [← hext_E j hj] at hbO; exact (mem_filter.mp hbO).2
         · obtain ⟨r, hr, rfl⟩ := mem_image.mp hbI2
@@ -3035,12 +3035,12 @@ lemma transpose9_case_two_wings [Fintype α] [DecidableEq α] [Fintype β] [Deci
             rw [P0.revSuffix_xlast] at hRq
             unfold Q TPath.revSuffix at hRq; dsimp only [TPath.reverse, TPath.revPrefix] at hRq
             rw [dite_eq_right (by have := r.isLt; have := j.isLt; omega)] at hRq
-            convert hRq using 2; exact Fin.ext (by dsimp only; have := r.isLt; omega)
+            convert hRq using 2 <;> exact Fin.ext (by dsimp only; have := r.isLt; omega)
           · obtain ⟨_, hRq⟩ := (mem_filter.mp (hQE_seg ⟨j.val + 5 - r.val, by have := r.isLt; omega⟩ (by dsimp only; have := r.isLt; omega))).2
             rw [P0.revSuffix_xlast] at hRq
             unfold Q TPath.revSuffix at hRq; dsimp only [TPath.reverse, TPath.revPrefix] at hRq
             rw [dite_eq_left (by have := r.isLt; have := j.isLt; omega)] at hRq
-            convert hRq using 2; exact Fin.ext (by dsimp only; have := r.isLt; have := j.isLt; omega)
+            convert hRq using 2 <;> exact Fin.ext (by dsimp only; have := r.isLt; have := j.isLt; omega)
     have hEq_set : univ.filter (R (P0.x j)) = insert p0 W2 :=
       (eq_of_subset_of_card_le hsub (by rw [card_insert_of_notMem hp0_not2, hW2_card, hdeg])).symm
     intro b
@@ -3284,7 +3284,7 @@ theorem transpose_9_pts [Fintype α] [DecidableEq α] [Fintype β] [DecidableEq 
                 have hne : b ≠ b0 := (mem_erase.mp hb).1
                 have h2 : 2 ≤ (univ.filter fun a : α => G a b).card := (mem_filter.mp (mem_of_mem_erase hb)).2
                 refine mem_filter.mpr ⟨mem_univ _, ?_⟩
-                convert h2 using 2; ext a; simp [Gdel, hne]
+                convert h2 using 2 <;> (ext a; simp [Gdel, hne])
               have hle := card_le_card hsub
               have hb0_in : b0 ∈ rep := by
                 by_contra hnot
@@ -3403,11 +3403,11 @@ theorem transpose_9_pts [Fintype α] [DecidableEq α] [Fintype β] [DecidableEq 
       (hR'R _ _ ((hR1 _ (ha1_U1 _) p0).mpr (Or.inr rfl)))
       (fun r => hR'R _ _ ((hR1 _ (ha1_U1 r) (b1 r)).mpr (Or.inl (hb1_W1 r))))
       (fun r => hR'R _ _ ((hR1 _ (ha1_U1 _) (b1 _)).mpr (Or.inl (hb1_W1 _))))
-      (by dsimp only [b1]; convert hRw1 using 2; convert hfb1_0 using 2; exact Fin.ext (by dsimp only; omega))
+      (by dsimp only [b1]; convert hRw1 using 2 <;> (convert hfb1_0 using 2 <;> exact Fin.ext (by dsimp only; omega)))
       (hR'R _ _ ((hR2 _ (ha2_U2 _) p0).mpr (Or.inr rfl)))
       (fun r => hR'R _ _ ((hR2 _ (ha2_U2 r) (b2 r)).mpr (Or.inl (hb2_W2 r))))
       (fun r => hR'R _ _ ((hR2 _ (ha2_U2 _) (b2 _)).mpr (Or.inl (hb2_W2 _))))
-      (by dsimp only [b2]; convert hRw2 using 2; convert hfb2_0 using 2; exact Fin.ext (by dsimp only; omega))
+      (by dsimp only [b2]; convert hRw2 using 2 <;> (convert hfb2_0 using 2 <;> exact Fin.ext (by dsimp only; omega)))
   -- Also `W1 ∪ W2 ∪ {p0} = univ` since `|W1| = 4, |W2| = 4, |β| = 9`!
   have hW_univ : insert p0 (W1 ∪ W2) = univ := eq_univ_of_card _ (by
     rw [card_insert_of_notMem (fun h => by rcases mem_union.mp h with h1 | h2; exact hp01 h1; exact hp02 h2),

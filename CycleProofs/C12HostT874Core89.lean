@@ -3410,7 +3410,7 @@ private lemma core9_indep_four_on_cycle [DecidableEq V]
       exact hperm_kill σ
         (fun i => by
           have hst := (hC0adj (σ ⟨(i.val + 1) % 11, Nat.mod_lt _ (by omega)⟩)).symm
-          convert hst using 2; exact Fin.ext (hrev_adj a i).symm)
+          convert hst using 2 <;> exact Fin.ext (hrev_adj a i).symm)
         (fun i j => by
           unfold cycDist cycFwd; dsimp only [σ, Equiv.coe_fn_mk]
           rw [hrev_dist a i j, hrev_dist a j i, min_comm])
@@ -3476,7 +3476,7 @@ private lemma core9_indep_four_on_cycle [DecidableEq V]
           left_inv := fun k => Fin.ext (hfwd_l a k)
           right_inv := fun j => Fin.ext (hfwd_r a j) }
       exact hperm_kill σ
-        (fun i => by have hst := hC0adj (σ i); convert hst using 2; exact Fin.ext (hfwd_adj a i))
+        (fun i => by have hst := hC0adj (σ i); convert hst using 2 <;> exact Fin.ext (hfwd_adj a i))
         (fun i j => by
           unfold cycDist cycFwd; dsimp only [σ, Equiv.coe_fn_mk]
           rw [hfwd_dist a i j, hfwd_dist a j i])
@@ -4330,8 +4330,8 @@ private lemma core9_indep_ge3_fourlists_contra [DecidableEq V]
           have hmidP : C mid ∈ P := hallP mid (fun h => by have := congrArg Fin.val h; dsimp only [mid] at this; omega)
             (fun h => by have := congrArg Fin.val h; dsimp only [mid] at this; omega)
           exact hno_midP mid hmidP
-            ⟨by convert hu2 using 2; apply Fin.ext; dsimp only [mid]; omega,
-             by convert hv1 using 2; apply Fin.ext; dsimp only [mid]; omega⟩
+            ⟨by convert hu2 using 2 <;> (apply Fin.ext; dsimp only [mid]; omega),
+             by convert hv1 using 2 <;> (apply Fin.ext; dsimp only [mid]; omega)⟩
       have hallP12 : ∀ k : Fin 11, k ≠ w1 → k ≠ w2 → C k ∈ P := fun k hk1 hk2 => by
         by_contra hkNP
         have : k ∈ Widx := mem_filter.mpr ⟨mem_univ _, hkNP⟩
@@ -4369,7 +4369,7 @@ private lemma core9_indep_ge3_fourlists_contra [DecidableEq V]
       have hDmem : ∀ k, D k ∈ H := fun k => hCmem _
       have hDadj : ∀ k : Fin 11, G.Adj (D k) (D ⟨(k.val + 1) % 11, Nat.mod_lt _ (by omega)⟩) := fun k => by
         have hst := hCadj (rot k)
-        convert hst using 2; apply Fin.ext; dsimp only [rot]; omega
+        convert hst using 2 <;> (apply Fin.ext; dsimp only [rot]; omega)
       have hDW_eq : ({rot (8 : Fin 11), rot (10 : Fin 11)} : Finset (Fin 11)) = Widx :=
         eq_of_subset_of_card_le (insert_subset hr_w1 (singleton_subset_iff.mpr hr_w2))
           (by rw [card_pair (fun h => absurd (hrot_inj h) (by decide)), hWidx2])
@@ -4388,7 +4388,7 @@ private lemma core9_indep_ge3_fourlists_contra [DecidableEq V]
         (mem_filter.mp hr_w1).2 (mem_filter.mp hr_w2).2 hDP hx0F4 (fun y hyF4 => by
           obtain ⟨C', hC'inj, hC'mem, hC'adj, hC'P, hC'W, hyNC', _, _, _, _⟩ := hall_F4_mids y hyF4
           refine ⟨fun k => C' (rot k), hC'inj.comp hrot_inj, fun k => hC'mem _,
-            fun k => by have hst := hC'adj (rot k); convert hst using 2; apply Fin.ext; dsimp only [rot]; omega,
+            fun k => by have hst := hC'adj (rot k); convert hst using 2 <;> (apply Fin.ext; dsimp only [rot]; omega),
             fun k hk8 hk10 => hC'P (rot k) (hDP k hk8 hk10), fun k => by
               rw [hC'W (rot k)]
               have hiff : rot k = w1 ∨ rot k = w2 ↔ rot k ∈ Widx := by rw [hWidx_eq, mem_insert, mem_singleton]
@@ -4421,7 +4421,7 @@ private lemma core9_indep_ge3_fourlists_contra [DecidableEq V]
       have hDinj : Function.Injective D := hCinj.comp hrot_inj
       have hDmem : ∀ k, D k ∈ H := fun k => hCmem _
       have hDadj : ∀ k : Fin 11, G.Adj (D k) (D ⟨(k.val + 1) % 11, Nat.mod_lt _ (by omega)⟩) := fun k => by
-        have hst := hCadj (rot k); convert hst using 2; apply Fin.ext; dsimp only [rot]; omega
+        have hst := hCadj (rot k); convert hst using 2 <;> (apply Fin.ext; dsimp only [rot]; omega)
       have hDW_eq : ({rot (1 : Fin 11), rot (6 : Fin 11)} : Finset (Fin 11)) = Widx :=
         eq_of_subset_of_card_le (insert_subset hr_w1 (singleton_subset_iff.mpr hr_w2))
           (by rw [card_pair (fun h => absurd (hrot_inj h) (by decide)), hWidx2])
@@ -4436,7 +4436,7 @@ private lemma core9_indep_ge3_fourlists_contra [DecidableEq V]
         (fun k => hx0NC (rot k)) (fun y hyF4 => by
           obtain ⟨C', hC'inj, hC'mem, hC'adj, hC'P, hC'W, hyNC', _, _, _, _⟩ := hall_F4_mids y hyF4
           refine ⟨fun k => C' (rot k), hC'inj.comp hrot_inj, fun k => hC'mem _,
-            fun k => by have hst := hC'adj (rot k); convert hst using 2; apply Fin.ext; dsimp only [rot]; omega,
+            fun k => by have hst := hC'adj (rot k); convert hst using 2 <;> (apply Fin.ext; dsimp only [rot]; omega),
             fun k hk1 hk6 => hC'P (rot k) (hDP k hk1 hk6), fun k => by
               rw [hC'W (rot k)]
               have hiff : rot k = w1 ∨ rot k = w2 ↔ rot k ∈ Widx := by rw [hWidx_eq, mem_insert, mem_singleton]

@@ -1750,13 +1750,13 @@ lemma longest_odd_exists_deg_le_five [DecidableEq V] {G : SimpleGraph V} [Decida
         by_cases hr1_5 : r1 = 5
         · subst hr1_5
           have hst := hlast_sees P hPne hP hPmem haP hPlen r2 (by omega)
-          convert hst using 2; omega
+          convert hst using 2 <;> omega
         · by_cases hr1_0 : r1 = 0
           · subst hr1_0
             by_cases hr2_5 : r2 = 5
             · subst hr2_5
               have hst := (hlast_sees P hPne hP hPmem haP hPlen 0 (by decide)).symm
-              convert hst using 2; omega
+              convert hst using 2 <;> omega
             · exact (hfrom_mid r2 (by omega) (by omega) 0 (by decide) (by omega)).symm
           · exact hfrom_mid r1 (by omega) (by omega) r2 h2 hne.symm
       -- Build the 6-clique `K` and invoke `ear_of_exterior_clique6`!
@@ -1877,7 +1877,7 @@ lemma longest_odd_exists_deg_le_five [DecidableEq V] {G : SimpleGraph V} [Decida
               have hkj : p + 1 + 2 * j = k.val := by omega
               refine mem_union_left _ (mem_image.mpr ⟨j, mem_filter.mpr ⟨mem_range.mpr hj_lt, ?_⟩, ?_⟩)
               · rw [dite_eq_left (by have := k.isLt; omega)]
-                convert hxb using 2; exact Fin.ext (by dsimp only; exact hkj)
+                convert hxb using 2 <;> exact Fin.ext (by dsimp only; exact hkj)
               · rw [dite_eq_left (by have := k.isLt; omega)]
                 congr 1; exact Fin.ext (by dsimp only; exact hkj)
             · have hpar2 : (p + 1 + (m - k.val)) % 2 = 0 := by have := k.isLt; omega
@@ -1888,7 +1888,7 @@ lemma longest_odd_exists_deg_le_five [DecidableEq V] {G : SimpleGraph V} [Decida
               have hkj : m - (p + 1 + 2 * j) = k.val := by have := k.isLt; omega
               refine mem_union_right _ (mem_image.mpr ⟨j, mem_filter.mpr ⟨mem_range.mpr hj_lt, ?_⟩, ?_⟩)
               · rw [dite_eq_left (by have := k.isLt; omega)]
-                convert hxb using 2; exact Fin.ext (by dsimp only; exact hkj)
+                convert hxb using 2 <;> exact Fin.ext (by dsimp only; exact hkj)
               · rw [dite_eq_left (by have := k.isLt; omega)]
                 congr 1; exact Fin.ext (by dsimp only; exact hkj)
           have hdisj_ref : Disjoint Ffwd (Fbwd.image fun j => h - j) := by
@@ -1933,15 +1933,15 @@ lemma longest_odd_exists_deg_le_five [DecidableEq V] {G : SimpleGraph V} [Decida
                 by_cases hr0 : r.val = 0
                 · have hnext : (r.val + 1) % 12 = 1 := by omega
                   rw [dite_eq_left hr0, dite_eq_right (by rw [hnext]; omega)]
-                  convert hxb using 2
-                  apply Fin.ext; dsimp only; rw [hnext]; simp [Nat.mod_eq_of_lt (by omega : m - L2 < m)]; rfl
+                  convert hxb using 2 <;>
+                    (apply Fin.ext; dsimp only; rw [hnext]; simp [Nat.mod_eq_of_lt (by omega : m - L2 < m)]; rfl)
                 · by_cases hr11 : r.val = 11
                   · have hnext : (r.val + 1) % 12 = 0 := by omega
                     rw [dite_eq_right hr0, dite_eq_left hnext]
                     have hmod : (m - L2 + (r.val - 1)) % m = L1 := by
                       have : m - L2 + (r.val - 1) = L1 + m := by omega
                       rw [this, Nat.add_mod_right, Nat.mod_eq_of_lt (by omega)]
-                    convert hxf.symm using 2; exact Fin.ext (by dsimp only; exact hmod)
+                    convert hxf.symm using 2 <;> exact Fin.ext (by dsimp only; exact hmod)
                   · have hnext : (r.val + 1) % 12 = r.val + 1 := Nat.mod_eq_of_lt (by omega)
                     rw [dite_eq_right hr0, dite_eq_right (by omega)]
                     let idx : Fin m := ⟨(m - L2 + (r.val - 1)) % m, Nat.mod_lt _ (by omega)⟩
@@ -4127,8 +4127,8 @@ private lemma isFixedMask_sound {G : SimpleGraph V} {m mbits : ℕ}
       have hb_lt : b < m := nat_ble_succ_eq.mp hbm
       rw [dite_eq_left hb_lt]
       rcases (isCycleEdgeFast_iff ha_lt hb_lt).mp hfix with h1 | h2
-      · have hst := hc_adj ⟨a, ha_lt⟩; convert hst using 2; exact Fin.ext h1.symm
-      · have hst := (hc_adj ⟨b, hb_lt⟩).symm; convert hst using 2; exact Fin.ext h2.symm
+      · have hst := hc_adj ⟨a, ha_lt⟩; convert hst using 2 <;> exact Fin.ext h1.symm
+      · have hst := (hc_adj ⟨b, hb_lt⟩).symm; convert hst using 2 <;> exact Fin.ext h2.symm
     | false =>
       rw [hbm] at hfix
       have hb_ge : m ≤ b := nat_ble_succ_false.mp hbm
@@ -4247,7 +4247,7 @@ private lemma checkMaskCyc12_sound [DecidableEq V] {G : SimpleGraph V} {S : Fins
           · have hmod : (i.val + 1) % 12 = i.val + 1 := Nat.mod_eq_of_lt hlast
             have hstep := List.isChain_iff_getElem.mp hLch i.val (by omega)
             have hG := hadj_G _ _ (hLlt _ (List.getElem_mem (by omega))) (hLlt _ (List.getElem_mem (by omega))) hstep
-            convert hG using 2; exact Fin.ext (by dsimp only; congr 1)
+            convert hG using 2 <;> exact Fin.ext (by dsimp only; congr 1)
           · have htop : i.val = 11 := by omega
             have hmod : (i.val + 1) % 12 = 0 := by omega
             have hG := hadj_G (L.getLast hLne) first (hLlt _ (List.getLast_mem hLne)) hf_lt hLdone
@@ -5008,8 +5008,8 @@ private lemma isFixedEar_sound {G : SimpleGraph V} {S : Finset V} {m p d : ℕ}
       have hb_lt : b < m := nat_ble_succ_eq.mp hbm
       have hcyc : isCycleEdgeFast m a b = true := by simp only [isCycleEdgeFast, ham, hbm]; exact hfix
       rcases (isCycleEdgeFast_iff ha_lt hb_lt).mp hcyc with h1 | h2
-      · have hst := hsk.cycAdj ⟨a, ha_lt⟩; convert hst using 2; exact Fin.ext (by dsimp only; exact h1.symm)
-      · have hst := (hsk.cycAdj ⟨b, hb_lt⟩).symm; convert hst using 2; exact Fin.ext (by dsimp only; exact h2.symm)
+      · have hst := hsk.cycAdj ⟨a, ha_lt⟩; convert hst using 2 <;> exact Fin.ext (by dsimp only; exact h1.symm)
+      · have hst := (hsk.cycAdj ⟨b, hb_lt⟩).symm; convert hst using 2 <;> exact Fin.ext (by dsimp only; exact h2.symm)
     | false =>
       rw [hbm] at hfix
       cases ha0 : Nat.beq a 0 with
@@ -5140,7 +5140,7 @@ private lemma checkCyc12_1_sound {G : SimpleGraph V} {S : Finset V} {m p d : ℕ
           · have hmod : (i.val + 1) % 12 = i.val + 1 := Nat.mod_eq_of_lt hlast
             have hstep := List.isChain_iff_getElem.mp hLch i.val (by omega)
             have hG := hadj_G _ _ (hLlt _ (List.getElem_mem (by omega))) (hLlt _ (List.getElem_mem (by omega))) hstep
-            convert hG using 2; exact Fin.ext (by dsimp only; congr 1)
+            convert hG using 2 <;> exact Fin.ext (by dsimp only; congr 1)
           · have htop : i.val = 11 := by omega
             have hmod : (i.val + 1) % 12 = 0 := by omega
             have hG := hadj_G (L.getLast hLne) first (hLlt _ (List.getLast_mem hLne)) hf_lt hLdone
@@ -5235,7 +5235,7 @@ private lemma checkCyc12_2_sound {G : SimpleGraph V} {S : Finset V} {m p d : ℕ
           · have hmod : (i.val + 1) % 12 = i.val + 1 := Nat.mod_eq_of_lt hlast
             have hstep := List.isChain_iff_getElem.mp hLch i.val (by omega)
             have hG := hadj_G _ _ (hLlt _ (List.getElem_mem (by omega))) (hLlt _ (List.getElem_mem (by omega))) hstep
-            convert hG using 2; exact Fin.ext (by dsimp only; congr 1)
+            convert hG using 2 <;> exact Fin.ext (by dsimp only; congr 1)
           · have htop : i.val = 11 := by omega
             have hmod : (i.val + 1) % 12 = 0 := by omega
             have hG := hadj_G (L.getLast hLne) first (hLlt _ (List.getLast_mem hLne)) hf_lt hLdone
@@ -6356,12 +6356,12 @@ theorem checkEarLink2Cert12_sound [DecidableEq V] {G : SimpleGraph V} [Decidable
       · have hlt : u < J := mem_range.mp (mem_filter.mp h1).1
         have hadj : G.Adj x (φ ⟨u, hlt⟩) := by have h := (mem_filter.mp h1).2; rwa [dite_eq_left hlt] at h
         refine ⟨by omega, fun _ => ?_, fun hge => by omega⟩
-        convert hadj using 2; exact Fin.ext (Nat.mod_eq_of_lt hlt)
+        convert hadj using 2 <;> exact Fin.ext (Nat.mod_eq_of_lt hlt)
       · obtain ⟨j, hj2, rfl⟩ := mem_image.mp h2
         have hlt : j < J := mem_range.mp (mem_filter.mp hj2).1
         have hadj : G.Adj y (φ ⟨j, hlt⟩) := by have h := (mem_filter.mp hj2).2; rwa [dite_eq_left hlt] at h
         refine ⟨by omega, fun hlt' => by omega, fun _ => ?_⟩
-        convert hadj using 2; exact Fin.ext (by dsimp only; rw [Nat.add_mod_right, Nat.mod_eq_of_lt hlt])
+        convert hadj using 2 <;> exact Fin.ext (by dsimp only; rw [Nat.add_mod_right, Nat.mod_eq_of_lt hlt])
     refine checkCert_sound data.cert (rangeDown (Nat.add J J) []) k hcert K (fun _ _ => rfl)
       (fun u hu => mem_rangeDown (J + J) [] u (Or.inl (by have := (hKdecode u hu).1; omega))) ?_
     intro u hu v hv huv
@@ -6487,7 +6487,7 @@ theorem ear_rejected_of_sum_eleven {G : SimpleGraph V} {S : Finset V} {p d : ℕ
     by_cases h0 : r.val = 0
     · have hnext : (r.val + 1) % 12 = 1 := by omega
       rw [dite_eq_left h0, dite_eq_right (by omega), dite_eq_left (by omega)]
-      convert hsk.earStart using 2; exact Fin.ext (by dsimp only; omega)
+      convert hsk.earStart using 2 <;> exact Fin.ext (by dsimp only; omega)
     · by_cases hltp : r.val < p
       · have hnext : (r.val + 1) % 12 = r.val + 1 := Nat.mod_eq_of_lt (by omega)
         rw [dite_eq_right h0, dite_eq_left (by omega), dite_eq_right (by omega), dite_eq_left (by omega)]
@@ -6501,7 +6501,7 @@ theorem ear_rejected_of_sum_eleven {G : SimpleGraph V} {S : Finset V} {p d : ℕ
           · have hnext : (r.val + 1) % 12 = 0 := by omega
             rw [dite_eq_right h0, dite_eq_right (by omega), dite_eq_left hnext]
             have hst := (hsk.cycAdj ⟨0, by decide⟩).symm
-            convert hst using 2; exact Fin.ext (by dsimp only; omega)
+            convert hst using 2 <;> exact Fin.ext (by dsimp only; omega)
           · have hnext : (r.val + 1) % 12 = r.val + 1 := Nat.mod_eq_of_lt (by omega)
             rw [dite_eq_right h0, dite_eq_right (by omega), dite_eq_right (by omega), dite_eq_right (by omega)]
             have hst := (hsk.cycAdj ⟨12 - (r.val + 1), by omega⟩).symm
@@ -6530,7 +6530,7 @@ theorem ear_rejected_of_three_six {G : SimpleGraph V} {S : Finset V}
     by_cases h0 : r.val = 0
     · have hnext : (r.val + 1) % 12 = 1 := by omega
       rw [dite_eq_left h0, dite_eq_right (by omega), dite_eq_left (by omega)]
-      convert hsk.earStart using 2; exact Fin.ext (by dsimp only; omega)
+      convert hsk.earStart using 2 <;> exact Fin.ext (by dsimp only; omega)
     · by_cases hlt3 : r.val < 3
       · have hnext : (r.val + 1) % 12 = r.val + 1 := Nat.mod_eq_of_lt (by omega)
         rw [dite_eq_right h0, dite_eq_left (by omega), dite_eq_right (by omega), dite_eq_left (by omega)]
@@ -6548,8 +6548,8 @@ theorem ear_rejected_of_three_six {G : SimpleGraph V} {S : Finset V}
           · have hnext : (r.val + 1) % 12 = r.val + 1 := Nat.mod_eq_of_lt (by omega)
             rw [dite_eq_right h0, dite_eq_right (by omega), dite_eq_right (by omega), dite_eq_right (by omega)]
             have hst := hsk.cycAdj ⟨2 + r.val, by omega⟩
-            convert hst using 2
-            exact Fin.ext (by dsimp only; rw [hnext]; omega)
+            convert hst using 2 <;>
+              exact Fin.ext (by dsimp only; rw [hnext]; omega)
 
 end CertSoundness12
 

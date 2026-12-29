@@ -28,7 +28,7 @@ private lemma endAdj_of_fin5 [Fintype α] (hA5 : Fintype.card α = 5) {F : α �
   ⟨huv, fun r => xs ⟨r.val, by omega⟩, fun r => ys ⟨r.val, by omega⟩,
     fun _ _ h => Fin.ext (by have := congrArg Fin.val (hxs h); dsimp only at this; exact this),
     fun _ _ h => Fin.ext (by have := congrArg Fin.val (hys h); dsimp only at this; exact this),
-    h0, by convert h5 using 2; exact Fin.ext (by dsimp only; omega), fun r => hinc ⟨r.val, by omega⟩⟩
+    h0, by convert h5 using 2 <;> exact Fin.ext (by dsimp only; omega), fun r => hinc ⟨r.val, by omega⟩⟩
 
 /-- Fast injectivity via pairwise-disjoint predicate parts (`p < q` half-matrix only). -/
 private lemma inj_of_disj_parts {ι : Type*} {m : ℕ} (f : ι → β) (S : Fin m → β → Prop)
@@ -847,7 +847,7 @@ private lemma endpoint_branch1a_common [Fintype α] [DecidableEq α] [Fintype β
           dsimp only [Q', apRevPrefix, k']
           by_cases h : k.val ≤ i.val
           · rw [dite_eq_left h, dite_eq_left (by dsimp only; omega)]
-            convert hqk using 2; exact Fin.ext (by dsimp only; omega)
+            convert hqk using 2 <;> exact Fin.ext (by dsimp only; omega)
           · rw [dite_eq_right h, dite_eq_right (by omega)]; exact hqk
         have hSQ' := hQ_struct Q' k' hk'_pos hk'_lt hqk'
         have hEq1 : apExt R' Q' (Q'.x ⟨0, by decide⟩) = apExt R' Q (Q.x i) := by rw [h0']; simp [apExt, hI']
@@ -892,7 +892,7 @@ private lemma endpoint_branch1a_common [Fintype α] [DecidableEq α] [Fintype β
           congr 1; apply Fin.ext; dsimp only; have := j.isLt; omega
         have hqk' : Q'.x k = none := by
           dsimp only [Q', apRevSuffix, apRev, apRevPrefix]; rw [dite_eq_right (by omega)]
-          convert hqk using 2; exact Fin.ext (by dsimp only; omega)
+          convert hqk using 2 <;> exact Fin.ext (by dsimp only; omega)
         have hSQ' := hQ_struct Q' k hk_pos hk_lt hqk'
         have hEq1 : apExt R' Q' (Q'.x ⟨0, by decide⟩) = A := by rw [h0']; simp [apExt, hI', A]
         have hEq2 : apExt R' Q' (Q'.x ⟨5, by decide⟩) = apExt R' Q (Q.x j) := by rw [h5']; simp [apExt, hI']
@@ -1244,7 +1244,7 @@ private lemma endpoint_branch1a_common [Fintype α] [DecidableEq α] [Fintype β
           exact (congrArg Q.x (Fin.ext (by dsimp only; have := j.isLt; omega))).trans hqj
         have hqk' : Q'.x k = none := by
           dsimp only [Q', apRevSuffix, apRev, apRevPrefix]; rw [dite_eq_right (by omega)]
-          convert hqk using 2; exact Fin.ext (by dsimp only; omega)
+          convert hqk using 2 <;> exact Fin.ext (by dsimp only; omega)
         have hSQ' := hQ_struct Q' k hk_pos hk_lt hqk'
         have hExt0' : apExt R' Q' (Q'.x ⟨0, by decide⟩) = A := by rw [h0']; simp [apExt, hI', A]
         have hExt5' : apExt R' Q' (Q'.x ⟨5, by decide⟩) = B := by
@@ -1355,7 +1355,7 @@ private lemma endpoint_branch1b_disjoint [Fintype α] [DecidableEq α] [Fintype 
         rcases mem_union.mp hm with hD | hE
         · exact ⟨P, k0, rfl, hk1, hk2, hknone, hD⟩
         · refine ⟨apRev P, ⟨5 - k0.val, by omega⟩, apI_rev P, by dsimp only; omega, by dsimp only; omega, ?_, ?_⟩
-          · dsimp only [apRev]; convert hknone using 2; exact Fin.ext (by dsimp only; omega)
+          · dsimp only [apRev]; convert hknone using 2 <;> exact Fin.ext (by dsimp only; omega)
           · refine mem_filter.mpr ⟨mem_univ _, by dsimp only; omega, ?_⟩
             dsimp only [apRev]
             have h1 : (⟨5 - 0, by omega⟩ : Fin 6) = ⟨5, by decide⟩ := Fin.ext (by simp)
@@ -1378,7 +1378,7 @@ private lemma endpoint_branch1b_disjoint [Fintype α] [DecidableEq α] [Fintype 
         have hqk' : Q'.x k' = none := by
           dsimp only [Q', apRevPrefix, k']
           by_cases h : k.val ≤ i.val
-          · rw [ite_eq_left h, dite_eq_left (by dsimp only; omega)]; convert hpk using 2; exact Fin.ext (by dsimp only; omega)
+          · rw [ite_eq_left h, dite_eq_left (by dsimp only; omega)]; convert hpk using 2 <;> exact Fin.ext (by dsimp only; omega)
           · rw [ite_eq_right h, dite_eq_right (by omega)]; exact hpk
         have hk'_pos : 0 < k'.val := by
           have := k.isLt; have := i.isLt; have := Fin.val_ne_of_ne hik
@@ -1414,8 +1414,8 @@ private lemma endpoint_branch1b_disjoint [Fintype α] [DecidableEq α] [Fintype 
         have hqk' : Q'.x k' = none := by
           dsimp only [Q', apRevSuffix, apRev, apRevPrefix, k']
           by_cases h : j.val ≤ k.val
-          · rw [dite_eq_left h, dite_eq_left (by dsimp only; have := j.isLt; omega)]; convert hpk using 2; exact Fin.ext (by dsimp only; omega)
-          · rw [dite_eq_right h, dite_eq_right (by omega)]; convert hpk using 2; exact Fin.ext (by dsimp only; omega)
+          · rw [dite_eq_left h, dite_eq_left (by dsimp only; have := j.isLt; omega)]; convert hpk using 2 <;> exact Fin.ext (by dsimp only; omega)
+          · rw [dite_eq_right h, dite_eq_right (by omega)]; convert hpk using 2 <;> exact Fin.ext (by dsimp only; omega)
         have hk'_pos : 0 < k'.val := by
           have := k.isLt; have := j.isLt; have := Fin.val_ne_of_ne hjk
           dsimp only [k']; by_cases h : j.val ≤ k.val
@@ -1650,7 +1650,7 @@ private lemma endpoint_branch1b_disjoint [Fintype α] [DecidableEq α] [Fintype 
         have hqk' : Q'.x k' = none := by
           dsimp only [Q', apRevPrefix, k']
           by_cases h : k.val ≤ i.val
-          · rw [ite_eq_left h, dite_eq_left (by dsimp only; omega)]; convert hpk using 2; exact Fin.ext (by dsimp only; omega)
+          · rw [ite_eq_left h, dite_eq_left (by dsimp only; omega)]; convert hpk using 2 <;> exact Fin.ext (by dsimp only; omega)
           · rw [ite_eq_right h, dite_eq_right (by omega)]; exact hpk
         have hk'_pos : 0 < k'.val := by
           have := k.isLt; have := i.isLt; have := Fin.val_ne_of_ne hik
@@ -1715,7 +1715,7 @@ private lemma endpoint_branch1b_disjoint [Fintype α] [DecidableEq α] [Fintype 
           exact (congrArg P0.x (Fin.ext (by dsimp only; have := j.isLt; omega))).trans hpj
         have hqk' : Q'.x k = none := by
           dsimp only [Q', apRevSuffix, apRev, apRevPrefix]; rw [dite_eq_right (by omega)]
-          convert hpk using 2; exact Fin.ext (by dsimp only; omega)
+          convert hpk using 2 <;> exact Fin.ext (by dsimp only; omega)
         have hSQ' := hEmpty Q' k hI' hk_p hk_l hqk'
         have hExt5' : apExt R' Q' (Q'.x ⟨5, by decide⟩) = B := by
           rw [h5', ← hpj, show apExt R' Q' (P0.x j) = apExt R' P0 (P0.x j) by simp [apExt, hI0], hExt_E j hjE]

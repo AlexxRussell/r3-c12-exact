@@ -2,6 +2,7 @@ module
 
 public import CycleProofs.C1BlockCut
 public import CycleProofs.C1HostA3
+public import Mathlib.Tactic.Ring
 
 @[expose] public section
 
@@ -71,8 +72,8 @@ lemma HasPathIn.symm {G : SimpleGraph V} {S : Finset V} {len : ℕ} {u v : V}
   · intro i j hEq
     have hv := congrArg Fin.val (hinj hEq); dsimp only at hv
     have hi := i.isLt; have hj := j.isLt; exact Fin.ext (by omega)
-  · dsimp only [g]; convert hlast using 2; exact Fin.ext (by simp)
-  · dsimp only [g]; convert h0 using 2; exact Fin.ext (by simp)
+  · dsimp only [g]; convert hlast using 2 <;> exact Fin.ext (by simp)
+  · dsimp only [g]; convert h0 using 2 <;> exact Fin.ext (by simp)
   · intro i
     dsimp only [g]
     have hi := i.isLt
@@ -107,8 +108,8 @@ lemma HasPathIn.to_cycleIn {G : SimpleGraph V} {S : Finset V} {L : ℕ} (hL : 3 
     by_cases hlt : i.val + 1 < L
     · have hmod : (i.val + 1) % L = i.val + 1 := Nat.mod_eq_of_lt hlt
       have hst := hadj ⟨i.val, by omega⟩
-      convert hst using 2
-      exact Fin.ext (by dsimp only; exact hmod)
+      convert hst using 2 <;>
+        exact Fin.ext (by dsimp only; exact hmod)
     · have hmod : (i.val + 1) % L = 0 := by rw [show i.val + 1 = L by omega, Nat.mod_self]
       have h1 : (⟨i.val, by omega⟩ : Fin (L - 1 + 1)) = ⟨L - 1, Nat.lt_succ_self _⟩ :=
         Fin.ext (by dsimp only; omega)
@@ -150,8 +151,8 @@ lemma HasCycleIn.of_two_paths {G : SimpleGraph V} {S : Finset V} {a b : ℕ}
     · have hnext : (r.val + 1) % (a + b) = r.val + 1 := Nat.mod_eq_of_lt (by omega)
       rw [dite_eq_left (by omega), dite_eq_left (by rw [hnext]; omega)]
       have hst := hf_adj ⟨r.val, h1⟩
-      convert hst using 2
-      exact Fin.ext (by dsimp only; exact hnext)
+      convert hst using 2 <;>
+        exact Fin.ext (by dsimp only; exact hnext)
     · by_cases h2 : r.val = a
       · rw [dite_eq_left (by omega)]
         by_cases hb1 : b = 1
@@ -162,7 +163,7 @@ lemma HasCycleIn.of_two_paths {G : SimpleGraph V} {S : Finset V} {a b : ℕ}
           rw [h1', h2', hfa, hf0]
           have hst := hg_adj ⟨0, by omega⟩
           have hg0' : g ⟨0, by omega⟩ = u := hg0
-          have hg1' : g ⟨1, by omega⟩ = v := by convert hgb using 2; exact Fin.ext (by dsimp only; omega)
+          have hg1' : g ⟨1, by omega⟩ = v := by convert hgb using 2 <;> exact Fin.ext (by dsimp only; omega)
           rw [hg0', hg1'] at hst
           exact hst.symm
         · have hnext : (r.val + 1) % (a + b) = a + 1 := by rw [Nat.mod_eq_of_lt (by omega)]; omega
@@ -521,7 +522,7 @@ theorem ordinary_add_edge_no_ham_cycle {n : ℕ} (hn : 3 ≤ n) (hcard : Fintype
     by_cases h1 : i.val < k.val
     · have hnext : (i.val + 1) % n = i.val + 1 := Nat.mod_eq_of_lt (by omega)
       rw [dite_eq_left (by omega), dite_eq_left (by rw [hnext]; omega)]
-      convert hpadj ⟨i.val, by omega⟩ using 2; exact Fin.ext (by dsimp only; exact hnext)
+      convert hpadj ⟨i.val, by omega⟩ using 2 <;> exact Fin.ext (by dsimp only; exact hnext)
     · by_cases h2 : i.val = k.val
       · have hnext : (i.val + 1) % n = k.val + 1 := by rw [Nat.mod_eq_of_lt (by omega)]; omega
         rw [dite_eq_left (by omega), dite_eq_right (by rw [hnext]; omega)]
@@ -665,7 +666,7 @@ theorem exists_maximal_no_ham_path {n : ℕ} (hn : 3 ≤ n) (hcard : Fintype.car
           apply Fin.ext; dsimp only [idx]
           have : (r0.val + 1 + (n - 1)) % (n + 1) + 1 ≡ r0.val + (n + 1) [MOD n + 1] := by
             have := Nat.ModEq.add_right 1 (Nat.mod_modEq (r0.val + 1 + (n - 1)) (n + 1))
-            convert this using 1; omega
+            convert this using 1 <;> omega
           change ((r0.val + 1 + (n - 1)) % (n + 1) + 1) % (n + 1) = r0.val
           rw [this, Nat.add_mod_right, Nat.mod_eq_of_lt r0.isLt]
         rw [hnext, hr0, hp ⟨n - 1, by omega⟩] at hst; exact hst
@@ -1013,8 +1014,8 @@ lemma HasBipPath.symm {R : α → β → Prop} {m : ℕ} {y0 y1 : β}
   · intro i j hEq
     have hv := congrArg Fin.val (hys hEq); dsimp only at hv
     have := i.isLt; have := j.isLt; exact Fin.ext (by omega)
-  · dsimp only [ys']; convert hym using 2; exact Fin.ext (by simp)
-  · dsimp only [ys']; convert hy0 using 2; exact Fin.ext (by simp)
+  · dsimp only [ys']; convert hym using 2 <;> exact Fin.ext (by simp)
+  · dsimp only [ys']; convert hy0 using 2 <;> exact Fin.ext (by simp)
   · intro i; dsimp only [xs', ys']
     have hi := i.isLt
     have hst := hadj ⟨m - 1 - i.val, by omega⟩

@@ -388,7 +388,7 @@ lemma HasPathIn.to_isSimplePath {G : SimpleGraph V} {S : Finset V} {len : ℕ} {
     exact hmem i
   · rw [List.head_eq_getElem]; simp only [L, List.getElem_ofFn]; exact h0
   · rw [List.getLast_eq_getElem]; simp only [L, List.getElem_ofFn]
-    convert hlast using 2; exact Fin.ext (by simp)
+    convert hlast using 2 <;> exact Fin.ext (by simp)
 
 /-- Reachability inside `T : Finset V`. -/
 def reachableIn (G : SimpleGraph V) (T : Finset V) (u v : V) : Prop :=
@@ -683,7 +683,7 @@ lemma comp_has_two_ports [DecidableEq V] {G : SimpleGraph V} {S W J : Finset V}
       dsimp only [x1, w1]
       rw [List.getElem_dropLast, List.getLast_eq_getElem]
       have hst := List.isChain_iff_getElem.mp hP1sp.2 (P1.length - 2) (by omega)
-      convert hst using 2; omega
+      convert hst using 2 <;> omega
     exact ⟨x1, hx1J, hadj.symm⟩
   -- Now delete `w1` and connect `u ∈ J` to any `w2_target ∈ W.erase w1` inside `S.erase w1`!
   obtain ⟨w0', hw0'W⟩ := card_pos.mp (by rw [card_erase_of_mem hw1W]; omega : 0 < (W.erase w1).card)
@@ -731,7 +731,7 @@ lemma comp_has_two_ports [DecidableEq V] {G : SimpleGraph V} {S W J : Finset V}
       dsimp only [y, w2]
       rw [List.getElem_dropLast, List.getLast_eq_getElem]
       have hst := List.isChain_iff_getElem.mp hP2sp.2 (P2.length - 2) (by omega)
-      convert hst using 2; omega
+      convert hst using 2 <;> omega
     exact ⟨y, hyJ, hadj.symm⟩
   exact ⟨w1, hw1W, w2, hw2W, hw2_ne, hx1_adj, hx2_adj⟩
 
@@ -791,7 +791,7 @@ lemma comp_nonsingleton_two_attachments_from [DecidableEq V] {G : SimpleGraph V}
     dsimp only [x1, w1]
     rw [List.getElem_dropLast, List.getLast_eq_getElem]
     have hst := List.isChain_iff_getElem.mp hPsp.2 (P.length - 2) (by omega)
-    exact (by convert hst using 2; omega : G.Adj _ _).symm
+    exact (by convert hst using 2 <;> omega : G.Adj _ _).symm
   by_cases hww : w0 = w1
   · -- Both `x0` and `x1` (`x0 ≠ x1`) attach to `w0`; find another port `w2 ∈ W \ {w0}` touching `J`.
     obtain ⟨pa, hpa, pb, hpb, hpne, ⟨xa, hxa, ha⟩, ⟨xb, hxb, hb⟩⟩ :=
@@ -1162,7 +1162,7 @@ lemma cycle_reconnect {G : SimpleGraph V} {S : Finset V} {c : ℕ}
         convert hst using 2 <;> omega
       · rw [dite_eq_right (by omega), dite_eq_right h1]
         have hst := (List.isChain_iff_getElem.mp hP2sp.2 (P2.length - 1 - (r.val + 1 - m2)) (by omega)).symm
-        convert hst using 2; omega
+        convert hst using 2 <;> omega
   · -- `f` and interior of `g` disjoint
     intro r1 r2 hr2_0 hr2_b
     dsimp only [f, g]
@@ -1507,7 +1507,7 @@ lemma path_cycle_bound_crossing [DecidableEq V] {G : SimpleGraph V} [DecidableRe
         rw [this]; exact hi0_adj
       · rw [dite_eq_right hr, dite_eq_right (by omega)]
         have hst := hfadj ⟨i0.val + r.val - 1, by dsimp only [b] at *; have := r.isLt; omega⟩
-        convert hst using 2; apply Fin.ext; dsimp only; omega
+        convert hst using 2 <;> (apply Fin.ext; dsimp only; omega)
     · intro r1 r2 hr2_0 hr2_b; dsimp only [p1, p2]
       split_ifs with h1 h2 h2
       · omega
@@ -1662,7 +1662,7 @@ lemma pathSeg_isSimplePath {G : SimpleGraph V} {m : ℕ} {f : Fin m → V}
     have hi' : i + 1 < t - s + 1 := by simpa [pathSeg] using hi
     simp only [pathSeg, List.getElem_ofFn]
     have hst' := hfadj ⟨s + i, by omega⟩
-    convert hst' using 2; apply Fin.ext; dsimp only; omega
+    convert hst' using 2 <;> (apply Fin.ext; dsimp only; omega)
 
 lemma mem_pathSeg_iff {m : ℕ} {f : Fin m → V}
     {s t : ℕ} (hst : s ≤ t) (ht : t < m) (x : V) :
@@ -2143,7 +2143,7 @@ lemma path_cycle_bound_noncrossing [DecidableEq V] {G : SimpleGraph V} [Decidabl
   have h1A : 1 ∈ A := mem_image.mpr ⟨⟨1, by omega⟩, mem_filter.mpr ⟨mem_univ _, hfadj ⟨0, by omega⟩⟩, rfl⟩
   have hm2D : m - 2 ∈ Dset := mem_image.mpr ⟨⟨m - 2, by omega⟩, mem_filter.mpr ⟨mem_univ _, by
     have hst := (hfadj ⟨m - 2, by omega⟩).symm
-    convert hst using 2; apply Fin.ext; dsimp only; omega⟩, rfl⟩
+    convert hst using 2 <;> (apply Fin.ext; dsimp only; omega)⟩, rfl⟩
   let imax := A.max' ⟨1, h1A⟩
   let jmin := Dset.min' ⟨m - 2, hm2D⟩
   have himax_mem : imax ∈ A := max'_mem A ⟨1, h1A⟩

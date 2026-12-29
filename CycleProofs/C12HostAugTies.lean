@@ -212,11 +212,11 @@ private lemma linear_forest_to_bipCycle {α C : Type*} [DecidableEq α]
     simp only [mem_insert, mem_singleton] at hmem1 hmem2
     constructor
     · rcases hmem1 with h1 | h1
-      · convert ha1 using 1; exact Subtype.ext h1
-      · convert ha2 using 1; exact Subtype.ext h1
+      · convert ha1 using 1 <;> exact Subtype.ext h1
+      · convert ha2 using 1 <;> exact Subtype.ext h1
     · rcases hmem2 with h2 | h2
-      · convert ha1 using 1; exact Subtype.ext h2
-      · convert ha2 using 1; exact Subtype.ext h2
+      · convert ha1 using 1 <;> exact Subtype.ext h2
+      · convert ha2 using 1 <;> exact Subtype.ext h2
   · let ci : ↥(univ \ posSet) := ⟨i, mem_sdiff.mpr ⟨mem_univ i, fun hm => by
       obtain ⟨r, _, hr⟩ := mem_image.mp hm; exact hex ⟨r, hr⟩⟩⟩
     have hnotcol : ∀ r : Fin m, (eComp ci).1 ≠ col r := fun r hEq =>
@@ -389,13 +389,13 @@ private lemma mem_blockPairs_reverse {α : Type*} (b : List α) (p : α × α) :
     rw [List.length_reverse] at hi
     refine ⟨b.length - 2 - i, by omega, ?_, ?_⟩
     · rw [List.getElem_reverse] at h2
-      convert h2 using 2; omega
+      convert h2 using 2 <;> omega
     · rw [List.getElem_reverse] at h1
-      convert h1 using 2; omega
+      convert h1 using 2 <;> omega
   · rintro ⟨i, hi, h1, h2⟩
     refine ⟨b.length - 2 - i, by rw [List.length_reverse]; omega, ?_, ?_⟩
-    · rw [List.getElem_reverse]; convert h2 using 2; omega
-    · rw [List.getElem_reverse]; convert h1 using 2; omega
+    · rw [List.getElem_reverse]; convert h2 using 2 <;> omega
+    · rw [List.getElem_reverse]; convert h1 using 2 <;> omega
 
 private lemma blockPairs_append {α : Type*} : ∀ (b1 b2 : List α) (h1 : b1 ≠ []) (h2 : b2 ≠ []),
     blockPairs (b1 ++ b2) = blockPairs b1 ++ [(b1.getLast h1, b2.head h2)] ++ blockPairs b2
@@ -453,7 +453,7 @@ private lemma isLinearForestPairs_of_blocks {α : Type*} [DecidableEq α] {M : F
         refine ⟨h.length + off, by simp only [List.flatten_cons, List.length_append]; omega, fun i hi => ?_⟩
         simp only [List.flatten_cons]
         rw [List.getElem_append_right (by omega)]
-        convert hget i hi using 2; omega
+        convert hget i hi using 2 <;> omega
   have hne_pair : ∀ r : Fin j, (pair r).1 ≠ (pair r).2 := by
     intro r hEq
     obtain ⟨b, hb, hp | hp⟩ := hmap r
@@ -2127,9 +2127,9 @@ private lemma exists_path6_of_edges_gt [DecidableEq V] {G : SimpleGraph V} {S : 
               dsimp only [g]
               by_cases hi : i.val = 0
               · rw [dite_eq_left hi, dite_eq_right (by omega)]
-                convert hadj.symm using 2; exact Fin.ext (by dsimp only; omega)
+                convert hadj.symm using 2 <;> exact Fin.ext (by dsimp only; omega)
               · rw [dite_eq_right hi, dite_eq_right (by omega)]
-                convert hfadj ⟨i.val - 1, by omega⟩ using 2; exact Fin.ext (by dsimp only; omega)⟩
+                convert hfadj ⟨i.val - 1, by omega⟩ using 2 <;> exact Fin.ext (by dsimp only; omega)⟩
           have := hLmax_le (Lmax + 1) (by omega) hL1; omega
         have hnbr_end : ∀ w ∈ T, G.Adj (f ⟨Lmax, by omega⟩) w → w ∈ VP := by
           intro w hwT hadj
@@ -2152,7 +2152,7 @@ private lemma exists_path6_of_edges_gt [DecidableEq V] {G : SimpleGraph V} {S : 
               · rw [dite_eq_left (by omega), dite_eq_left (by omega)]
                 exact hfadj ⟨i.val, hi⟩
               · rw [dite_eq_left (by omega), dite_eq_right (by omega)]
-                convert hadj using 2; exact Fin.ext (by dsimp only; have := i.isLt; omega)⟩
+                convert hadj using 2 <;> exact Fin.ext (by dsimp only; have := i.isLt; omega)⟩
           have := hLmax_le (Lmax + 1) (by omega) hL1; omega
         have hdeg0 : 3 ≤ degIn G VP (f ⟨0, by omega⟩) := by
           have h3 := hlow (f ⟨0, by omega⟩) (hfmem _)
@@ -2253,7 +2253,7 @@ private lemma exists_path6_of_edges_gt [DecidableEq V] {G : SimpleGraph V} {S : 
           by_cases h1 : i.val < k.val
           · have hnext : (i.val + 1) % (Lmax + 1) = i.val + 1 := Nat.mod_eq_of_lt (by omega)
             rw [dite_eq_left (by omega), dite_eq_left (by rw [hnext]; omega)]
-            convert hfadj ⟨i.val, by omega⟩ using 2; exact Fin.ext (by dsimp only; exact hnext)
+            convert hfadj ⟨i.val, by omega⟩ using 2 <;> exact Fin.ext (by dsimp only; exact hnext)
           · by_cases h2 : i.val = k.val
             · have hnext : (i.val + 1) % (Lmax + 1) = k.val + 1 := by rw [Nat.mod_eq_of_lt (by omega)]; omega
               rw [dite_eq_left (by omega), dite_eq_right (by rw [hnext]; omega)]
@@ -4515,8 +4515,8 @@ private lemma isLinearForestPairs_sub_fin {α : Type*} [DecidableEq α] {M : Fin
       obtain ⟨r, hr⟩ := hin
       simp only [L, List.getElem_ofFn] at ha hb'
       refine ⟨r, ?_, ?_⟩
-      · convert ha using 2; exact Fin.ext hr
-      · convert hb' using 2; exact Fin.ext (by dsimp only; omega)
+      · convert ha using 2 <;> exact Fin.ext hr
+      · convert hb' using 2 <;> exact Fin.ext (by dsimp only; omega)
     · rintro ⟨r, ha, hb'⟩
       obtain ⟨b, hb_raw, hpb⟩ := h1.mpr ⟨(pos (ι r)).val, by rw [hL_len]; exact (hpos_eq (ι r)).1,
         by simp only [Nat.zero_add, inP', decide_eq_true_eq]; exact ⟨r, rfl⟩,
@@ -4554,8 +4554,8 @@ private lemma isLinearForestPairs_sub_fin {α : Type*} [DecidableEq α] {M : Fin
     simp only [mem_insert, mem_singleton] at h1 h2
     rcases h1 with h1 | h1 <;> rcases h2 with h2 | h2
     · exact (hne (h1.trans h2.symm)).elim
-    · exact ⟨b, hb, Or.inl (by convert hpb using 1; exact Prod.ext h1.symm h2.symm)⟩
-    · exact ⟨b, hb, Or.inr (by convert hpb using 1; exact Prod.ext h1.symm h2.symm)⟩
+    · exact ⟨b, hb, Or.inl (by convert hpb using 1 <;> exact Prod.ext h1.symm h2.symm)⟩
+    · exact ⟨b, hb, Or.inr (by convert hpb using 1 <;> exact Prod.ext h1.symm h2.symm)⟩
     · exact (hne (h1.trans h2.symm)).elim
   · intro r1 r2 hE
     have huniq_orig := (isLinearForestPairs_to_blocks hlin).choose_spec.2.2.2.2.2.2.2
@@ -4873,11 +4873,11 @@ private lemma nodup_four_of_card_four {α : Type*} [DecidableEq α] {a b c d : �
     rw [insert_eq_of_mem (mem_insert_self x {z, w})] at hc
     have := card_insert_le x {z, w}; have := card_insert_le z {w}; simp at *; omega
   have hab := h1 a b c d h
-  have hac := h1 a c b d (by convert h using 2; ext z; simp only [mem_insert, mem_singleton]; tauto)
-  have had := h1 a d b c (by convert h using 2; ext z; simp only [mem_insert, mem_singleton]; tauto)
-  have hbc := h1 b c a d (by convert h using 2; ext z; simp only [mem_insert, mem_singleton]; tauto)
-  have hbd := h1 b d a c (by convert h using 2; ext z; simp only [mem_insert, mem_singleton]; tauto)
-  have hcd := h1 c d a b (by convert h using 2; ext z; simp only [mem_insert, mem_singleton]; tauto)
+  have hac := h1 a c b d (by convert h using 2 <;> (ext z; simp only [mem_insert, mem_singleton]; tauto))
+  have had := h1 a d b c (by convert h using 2 <;> (ext z; simp only [mem_insert, mem_singleton]; tauto))
+  have hbc := h1 b c a d (by convert h using 2 <;> (ext z; simp only [mem_insert, mem_singleton]; tauto))
+  have hbd := h1 b d a c (by convert h using 2 <;> (ext z; simp only [mem_insert, mem_singleton]; tauto))
+  have hcd := h1 c d a b (by convert h using 2 <;> (ext z; simp only [mem_insert, mem_singleton]; tauto))
   simp [hab, hac, had, hbc, hbd, hcd]
 
 /-- **Large-Defect Blue Bounds (Paper §11.4 §3.3, Steps 1-3):**
@@ -5522,7 +5522,7 @@ private theorem aug_large_defect_red [DecidableEq V] {R B : SimpleGraph V} (hRB 
             ext r; fin_cases r <;> simp [real3]
           rw [hEq, card_univ, Fintype.card_fin]
         rw [hSel6, hT'3, h3])
-      (by rw [hSel6]; convert hcyc6 using 1; funext x c; cases c <;> rfl)).2
+      (by rw [hSel6]; convert hcyc6 using 1 <;> (funext x c; cases c <;> rfl))).2
 
 /-- **Small-Defect Rules (Paper §11.4 §3.4):**
     For a quartet pool `IsQuartetPool M S U G.Adj` in which every label of `U` misses `≤ 5` rows of `M`:
@@ -6871,7 +6871,7 @@ private lemma sender_rule_close_c12 [DecidableEq V] {G : SimpleGraph V}
   refine (quartet_dummy_cycle_to_c12 (pair := pair) (by rw [hSelc, hU3]) (hdisj.mono_left hSelZ)
     realize hreal_link (fun r w hw => ⟨fun hm => (hreal_sup r w hw).1 (hSelZ hm), (hreal_sup r w hw).2⟩)
     hreal_inj (by rw [hSelc, hU3]; omega)
-    (by rw [hSelc]; convert hcyc using 1; funext x c; cases c <;> rfl)).2
+    (by rw [hSelc]; convert hcyc using 1 <;> (funext x c; cases c <;> rfl))).2
 
 /-- **Three-Senders Rule (Paper §11.4 §4.3):**
     Three distinct exterior senders outside `Z ∪ U` each with `≥ 3` `G`-neighbors in `Z` (`|Z| ≥ 6`)
@@ -8173,17 +8173,17 @@ theorem aug_mixed_ties {V : Type*} [Fintype V] [DecidableEq V]
   have hnoB : ¬ (cycleGraph 12 ⊑ B) := fun h => hno (Or.inr h)
   classical
   have hHoles : (holePairs R B C).card ≤ 4 := by
-    unfold holePairs; convert hC_holes using 2; ext p; simp
+    unfold holePairs; convert hC_holes using 2 <;> (ext p; simp)
   have hstrR' : (Rows.filter fun r => 5 ≤ (@Finset.filter V (R.Adj r) (fun a => Classical.propDecidable (R.Adj r a)) Labs).card).card ≤ 4 := by
     convert hstrR using 2; ext r; simp only [Finset.mem_filter]
     constructor <;> rintro ⟨hr, h5⟩ <;> refine ⟨hr, ?_⟩
-    · convert h5 using 2; ext a; simp
-    · convert h5 using 2; ext a; simp
+    · convert h5 using 2 <;> (ext a; simp)
+    · convert h5 using 2 <;> (ext a; simp)
   have hstrB' : (Rows.filter fun r => 5 ≤ (@Finset.filter V (B.Adj r) (fun a => Classical.propDecidable (B.Adj r a)) Labs).card).card ≤ 4 := by
     convert hstrB using 2; ext r; simp only [Finset.mem_filter]
     constructor <;> rintro ⟨hr, h5⟩ <;> refine ⟨hr, ?_⟩
-    · convert h5 using 2; ext a; simp
-    · convert h5 using 2; ext a; simp
+    · convert h5 using 2 <;> (ext a; simp)
+    · convert h5 using 2 <;> (ext a; simp)
   have hsupp := ties_exists_supporting_triple hRB hLabs hRows hdisj hCRows hC hcross hHoles hstrR' hstrB' hnoR hnoB
   obtain ⟨T, S, hAdm, hMax⟩ := exists_max_admissible hsupp
   by_cases hM10 : 10 ≤ (quartetM R Labs Rows T).card

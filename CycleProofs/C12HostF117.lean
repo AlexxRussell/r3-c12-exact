@@ -1057,7 +1057,7 @@ private lemma twoConnected_on_two_port_comp [DecidableEq V] {G : SimpleGraph V}
     have hadj_last : G.Adj (P[P.length - 2]'(by omega)) (P.getLast hPne) := by
       rw [List.getLast_eq_getElem hPne]
       have := List.isChain_iff_getElem.mp hPsp.2 (P.length - 2) (by omega)
-      convert this using 2; omega
+      convert this using 2 <;> omega
     have hlast_ab : P.getLast hPne ∈ ({a, b} : Finset V) := by
       rcases hports _ hpen_J _ hPlast hadj_last with h | h <;> simp [h]
     have hlast_z : P.getLast hPne ≠ z := (mem_erase.mp (hLmem _ (hPsub _ (List.getLast_mem hPne)))).1
@@ -1167,7 +1167,7 @@ private lemma core8_joint_two_ears [DecidableEq V] {G : SimpleGraph V} [Decidabl
     let next (r : Fin 10) : H ⊕ Fin 2 := f ⟨(r.val + 1) % 10, Nat.mod_lt _ (by decide)⟩
     have hprev_adj : ∀ r : Fin 10, G10.Adj (prev r) (f r) := fun r => by
       have h := hfadj ⟨(r.val + 9) % 10, Nat.mod_lt _ (by decide)⟩
-      convert h using 2; apply Fin.ext; dsimp only; have := r.isLt; omega
+      convert h using 2 <;> (apply Fin.ext; dsimp only; have := r.isLt; omega)
     let hblk : Fin 10 → List V := fun r =>
       match f r with
       | Sum.inl u => [u.1]
@@ -1502,10 +1502,10 @@ private lemma core8_no_4int_ear [DecidableEq V] {G : SimpleGraph V} [DecidableRe
     intro r; dsimp only [C]; have hr := r.isLt
     by_cases h7 : r.val < 7
     · rw [dite_eq_left (by omega), dite_eq_left (by rw [Nat.mod_eq_of_lt (by omega)]; omega)]
-      convert hfadj ⟨r.val, h7⟩ using 2; exact Fin.ext (by dsimp only; exact Nat.mod_eq_of_lt (by omega))
+      convert hfadj ⟨r.val, h7⟩ using 2 <;> exact Fin.ext (by dsimp only; exact Nat.mod_eq_of_lt (by omega))
     · by_cases he7 : r.val = 7
       · rw [dite_eq_left (by omega), dite_eq_right (by rw [Nat.mod_eq_of_lt (by omega)]; omega)]
-        have h1 : f ⟨r.val, by omega⟩ = q := by convert hflast using 2; exact Fin.ext he7
+        have h1 : f ⟨r.val, by omega⟩ = q := by convert hflast using 2 <;> exact Fin.ext he7
         have h2 : P[m - 1 - (r.val + 1) % m]'(by rw [Nat.mod_eq_of_lt (by omega)]; omega) = P.getLast hPne := by
           rw [List.getLast_eq_getElem hPne]; congr 1; rw [Nat.mod_eq_of_lt (by omega)]; omega
         rw [h1, h2]; exact hqP.symm
@@ -1520,7 +1520,7 @@ private lemma core8_no_4int_ear [DecidableEq V] {G : SimpleGraph V} [DecidableRe
           rw [dite_eq_right (by omega), dite_eq_left (by rw [hrm, Nat.mod_self]; decide)]
           have h1 : P[m - 1 - r.val]'(by omega) = P.head hPne := by rw [List.head_eq_getElem hPne]; congr 1; omega
           have h2 : f ⟨(r.val + 1) % m, by rw [hrm, Nat.mod_self]; decide⟩ = p := by
-            convert hf0 using 2; exact Fin.ext (by dsimp only; rw [hrm, Nat.mod_self])
+            convert hf0 using 2 <;> exact Fin.ext (by dsimp only; rw [hrm, Nat.mod_self])
           rw [h1, h2]; exact hpP.symm
   exact hshortG m (by omega) ⟨C, hCinj, hCmem, hCadj⟩
 
@@ -1668,7 +1668,7 @@ private lemma core8_ear_touch_bound [DecidableEq V] {G : SimpleGraph V} [Decidab
     have hadj_out : G.Adj (P[P.length - 2]'(by omega)) (P.getLast hPne) := by
       rw [List.getLast_eq_getElem hPne]
       have := List.isChain_iff_getElem.mp hPsp.2 (P.length - 2) (by omega)
-      convert this using 2; omega
+      convert this using 2 <;> omega
     have hlast_B := (mem_sdiff.mp hPlast).1; have hlast_NJ := (mem_sdiff.mp hPlast).2
     have hlast_HA : P.getLast hPne ∈ H ∪ A := by
       by_contra hNHA
@@ -2115,7 +2115,7 @@ private lemma core8_no_3int_ear [DecidableEq V] {G : SimpleGraph V} [DecidableRe
             have hpen : Q'[Q'.length - 2]'(by omega) ∈ J' := by
               have h := hdropJ' (Q'.length - 2) (by rw [List.length_dropLast]; omega); rwa [List.getElem_dropLast] at h
             have hadj : G.Adj (Q'[Q'.length - 2]'(by omega)) (Q'.getLast hQ'ne) := by
-              rw [List.getLast_eq_getElem hQ'ne]; convert List.isChain_iff_getElem.mp hQ'sp.2 (Q'.length - 2) (by omega) using 2; omega
+              rw [List.getLast_eq_getElem hQ'ne]; convert List.isChain_iff_getElem.mp hQ'sp.2 (Q'.length - 2) (by omega) using 2 <;> omega
             exact ⟨_, hpen, _, hQ'last, hadj⟩
           have hJ'_inW : J' ∈ componentsIn G (W \ A') := by
             obtain ⟨u0, hu0⟩ := componentsIn_nonempty hJ'
@@ -2703,10 +2703,10 @@ private lemma core8_one_edge_closure_contra [DecidableEq V] {G : SimpleGraph V} 
       have hv := congrArg Fin.val (hfinj h); dsimp only at hv
       have := t1.isLt; have := t2.isLt; have := r0.isLt; exact Fin.ext (by omega)
     have hgadj : ∀ t : Fin 11, G11.Adj (g t) (g ⟨(t.val + 1) % 11, Nat.mod_lt _ (by decide)⟩) := fun t => by
-      dsimp only [g]; convert hfadj ⟨(t.val + r0.val) % 11, Nat.mod_lt _ (by decide)⟩ using 2
-      apply Fin.ext; dsimp only; have := t.isLt; have := r0.isLt; omega
+      dsimp only [g]; convert hfadj ⟨(t.val + r0.val) % 11, Nat.mod_lt _ (by decide)⟩ using 2 <;>
+        (apply Fin.ext; dsimp only; have := t.isLt; have := r0.isLt; omega)
     have hg0 : g 0 = Sum.inr 0 := by
-      dsimp only [g]; convert hr0 using 2; apply Fin.ext; change (0 + r0.val) % 11 = r0.val; rw [Nat.zero_add, Nat.mod_eq_of_lt r0.isLt]
+      dsimp only [g]; convert hr0 using 2 <;> (apply Fin.ext; change (0 + r0.val) % 11 = r0.val; rw [Nat.zero_add, Nat.mod_eq_of_lt r0.isLt])
     -- Map `g t` (for `t ≠ 0`) to `V`: `inl u ↦ u.1`, `inr 1 ↦ s1`, `inr 2 ↦ s2`!
     let valV : H ⊕ Fin 3 → V := fun x => match x with
       | Sum.inl u => u.1 | Sum.inr i => if i.val = 0 then e1 else if i.val = 1 then s1 else s2
@@ -2778,7 +2778,7 @@ private lemma core8_one_edge_closure_contra [DecidableEq V] {G : SimpleGraph V} 
           · dsimp [G11] at hadj; dsimp only [valV]; simp only [Nat.reduceEqDiff, ↓reduceIte]; exact hadj
     -- Determine the orientation of `{p', q'}` at `g 10` and `g 1`!
     have hadj_10 : G11.Adj (g 10) (Sum.inr 0) := by
-      have := hgadj 10; convert this using 1; rw [← hg0]; rfl
+      have := hgadj 10; convert this using 1 <;> (rw [← hg0]; rfl)
     have hadj_1 : G11.Adj (Sum.inr 0) (g 1) := by rw [← hg0]; exact hgadj 0
     have hg10_1 : (g 10 = Sum.inl p' ∧ g 1 = Sum.inl q') ∨ (g 10 = Sum.inl q' ∧ g 1 = Sum.inl p') := by
       cases h10 : g 10 with
@@ -2842,13 +2842,13 @@ private lemma core8_one_edge_closure_contra [DecidableEq V] {G : SimpleGraph V} 
       · rw [ite_eq_left h0, ite_eq_right (by omega), ite_eq_left (by omega)]; exact hfs_adj
       · by_cases h1 : r.val = 1
         · rw [ite_eq_right h0, ite_eq_left h1, ite_eq_right (by omega), ite_eq_right (by omega)]
-          convert hfs_g1 using 3; apply Fin.ext; dsimp only; omega
+          convert hfs_g1 using 3 <;> (apply Fin.ext; dsimp only; omega)
         · by_cases h11 : r.val = 11
           · rw [ite_eq_right h0, ite_eq_right h1, ite_eq_left (by omega)]
-            convert hfs_g10 using 3; apply Fin.ext; dsimp only; omega
+            convert hfs_g10 using 3 <;> (apply Fin.ext; dsimp only; omega)
           · rw [ite_eq_right h0, ite_eq_right h1, ite_eq_right (by omega), ite_eq_right (by omega)]
             have hst := hval_adj ⟨r.val - 1, by omega⟩ (by dsimp only; omega) (by dsimp only; omega)
-            convert hst using 3; apply Fin.ext; dsimp only; omega
+            convert hst using 3 <;> (apply Fin.ext; dsimp only; omega)
   -- Step 2: Run `exists_maximal_no_ham_cycle_on_subset` on `H_left` (`n = 11`) -> `M11`!
   let H_left : Finset (H ⊕ Fin 3) := univ.image Sum.inl
   let Add3 : Finset (H ⊕ Fin 3) := univ \ H_left
@@ -3074,7 +3074,7 @@ private lemma core8_one_edge_contra [Fintype V] [DecidableEq V] (hV : Fintype.ca
           | nil => exact (hxNE.1 (hLlast.symm.trans hLhd)).elim | cons _ _ => simp
       have hstep := List.isChain_iff_getElem.mp hLsp.2 (L.length - 2) (by omega)
       have hlast_eq : L[L.length - 1]'(by omega) = x := by rw [← List.getLast_eq_getElem hLne, hLlast]
-      have hlast_eq' : L[L.length - 2 + 1]'(by omega) = x := by convert hlast_eq using 2; omega
+      have hlast_eq' : L[L.length - 2 + 1]'(by omega) = x := by convert hlast_eq using 2 <;> omega
       rw [hlast_eq'] at hstep
       rcases huniq_e _ (hLmem _ (List.getElem_mem _)) x hxW hstep with ⟨_, rfl⟩ | ⟨_, rfl⟩
       · exact hxNE.2 rfl
@@ -4209,9 +4209,9 @@ private lemma core7_prefix5_no_5path [DecidableEq V] {G : SimpleGraph V} [Decida
           dsimp only [idx]; rcases hst with rfl | rfl <;> omega
         rcases hrel with h1 | h2
         · have h := hstep_fwd (idx ⟨k, by omega⟩)
-          convert h using 2; exact Fin.ext h1.symm
+          convert h using 2 <;> exact Fin.ext h1.symm
         · have h := (hstep_fwd (idx ⟨k + 1, by omega⟩)).symm
-          convert h using 2; exact Fin.ext h2.symm
+          convert h using 2 <;> exact Fin.ext h2.symm
       have hQhd : Q.head (by intro h; simp [h] at hQlen) = x0 := by
         rw [List.head_eq_getElem]; simp only [Q, List.getElem_ofFn, idx]
         rw [← hi0]; congr 1; exact Fin.ext (by simp [Nat.mod_eq_of_lt i0.isLt])
@@ -4389,8 +4389,8 @@ private lemma core7_prefix5_no_4path [DecidableEq V] {G : SimpleGraph V} [Decida
           · have hk := k.isLt
             simp only [P5l, List.isChain_cons_cons, List.isChain_singleton, and_true]
             refine ⟨hzy, hcadj k, ?_, ?_⟩
-            · convert hcadj ⟨(k.val + 1) % 4, Nat.mod_lt _ (by decide)⟩ using 2; exact Fin.ext (by dsimp only; omega)
-            · convert hcadj ⟨(k.val + 2) % 4, Nat.mod_lt _ (by decide)⟩ using 2; exact Fin.ext (by dsimp only; omega)
+            · convert hcadj ⟨(k.val + 1) % 4, Nat.mod_lt _ (by decide)⟩ using 2 <;> exact Fin.ext (by dsimp only; omega)
+            · convert hcadj ⟨(k.val + 2) % 4, Nat.mod_lt _ (by decide)⟩ using 2 <;> exact Fin.ext (by dsimp only; omega)
         · intro x hx; simp only [P5l, List.mem_cons, List.not_mem_nil, or_false] at hx
           rcases hx with rfl | rfl | rfl | rfl | rfl; exact hzP; all_goals exact hQ4sub (hcmem _)
     have hdz4 : 4 ≤ degIn G H z := by
@@ -4425,8 +4425,8 @@ private lemma core7_prefix5_no_4path [DecidableEq V] {G : SimpleGraph V} [Decida
             ((idx ⟨k + 1, by omega⟩).val + 1) % 4 = (idx ⟨k, by omega⟩).val := by
           dsimp only [idx]; rcases hst with rfl | rfl <;> omega
         rcases hrel with h1 | h2
-        · convert hcadj (idx ⟨k, by omega⟩) using 2; exact Fin.ext h1.symm
-        · convert (hcadj (idx ⟨k + 1, by omega⟩)).symm using 2; exact Fin.ext h2.symm
+        · convert hcadj (idx ⟨k, by omega⟩) using 2 <;> exact Fin.ext h1.symm
+        · convert (hcadj (idx ⟨k + 1, by omega⟩)).symm using 2 <;> exact Fin.ext h2.symm
       have hQhd : Q.head hQne = u := by
         rw [List.head_eq_getElem]; simp only [Q, List.getElem_ofFn, idx]
         rw [← hi0]; congr 1; exact Fin.ext (by simp [Nat.mod_eq_of_lt i0.isLt])
@@ -5418,7 +5418,7 @@ private lemma core7_contra [Fintype V] [DecidableEq V] (hV : Fintype.card V = 18
     intro i hi
     have hle_all : ∀ j ∈ range 11, backDeg j ≤ 4 := fun j hj => by
       have hj11 : j < 11 := mem_range.mp hj
-      dsimp only [backDeg]; rw [dite_eq_left hj11]; convert hstep4 ⟨j, by omega⟩; rfl
+      dsimp only [backDeg]; rw [dite_eq_left hj11]; convert hstep4 ⟨j, by omega⟩ <;> rfl
     have hbd_i : backDeg i = ((H ∪ P i).filter (G.Adj (ord[i]'(by omega)))).card := dite_eq_left hi
     have hle_i := hle_all i (mem_range.mpr hi)
     by_contra hne4

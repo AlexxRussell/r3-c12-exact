@@ -714,8 +714,8 @@ lemma cycle_reconnect_omitting [DecidableEq V] {G : SimpleGraph V} {S : Finset V
     by_cases h1 : r.val + 1 ≤ m2
     · rw [dite_eq_left (by omega), dite_eq_left h1]
       have hst := (hadj ⟨(c + i1 - (r.val + 1)) % c, Nat.mod_lt _ (by omega)⟩).symm
-      convert hst using 2
-      apply Fin.ext; dsimp only; rw [Nat.mod_add_mod]; congr 1; omega
+      convert hst using 2 <;>
+        (apply Fin.ext; dsimp only; rw [Nat.mod_add_mod]; congr 1; omega)
     · by_cases h2 : r.val = m2
       · rw [dite_eq_left (by omega), dite_eq_right h1]
         have hm2_mod : (c + i1 - r.val) % c = j2 := by
@@ -727,7 +727,7 @@ lemma cycle_reconnect_omitting [DecidableEq V] {G : SimpleGraph V} {S : Finset V
         convert hst using 2 <;> omega
       · rw [dite_eq_right (by omega), dite_eq_right h1]
         have hst := (List.isChain_iff_getElem.mp hP2sp.2 (P2.length - 1 - (r.val + 1 - m2)) (by omega)).symm
-        convert hst using 2; omega
+        convert hst using 2 <;> omega
   · intro r1 r2 hr2_0 hr2_b; dsimp only [f, g]
     split_ifs with h1 h2 h2
     · by_cases h10 : r1.val = 0
@@ -2249,7 +2249,7 @@ lemma linearForest_to_cliqueChainPartition [DecidableEq V] {G : SimpleGraph V}
           have hadj : (subG k).Adj (a e) (b e) := by
             rw [← hLhd, ← hLlast, List.head_eq_getElem, List.getLast_eq_getElem]
             have hst := List.isChain_iff_getElem.mp hLsp.2 0 (by omega)
-            convert hst using 2; omega
+            convert hst using 2 <;> omega
           obtain ⟨_, i, hik, hpair⟩ := hadj
           have hie : i ≠ e := fun h => by have := congrArg Fin.val h; dsimp only [e] at this; omega
           have hset : ({a i, b i} : Finset V) = {a e, b e} := by
@@ -3571,9 +3571,9 @@ lemma C12Rooted16_clique_insert_one_ear [DecidableEq V] {G : SimpleGraph V}
       fun _ _ => (card_le_univ _).trans (by simp), fun L hL3 hC => ?_⟩
     obtain ⟨C, hinj, _, hCadj⟩ := hC
     have h01' : (pairGraph 1 a b).Adj (C ⟨0, by omega⟩) (C ⟨1, by omega⟩) := by
-      convert hCadj ⟨0, by omega⟩ using 2; exact Fin.ext (Nat.mod_eq_of_lt (by omega)).symm
+      convert hCadj ⟨0, by omega⟩ using 2 <;> exact Fin.ext (Nat.mod_eq_of_lt (by omega)).symm
     have h12' : (pairGraph 1 a b).Adj (C ⟨1, by omega⟩) (C ⟨2, by omega⟩) := by
-      convert hCadj ⟨1, by omega⟩ using 2; exact Fin.ext (Nat.mod_eq_of_lt (by omega)).symm
+      convert hCadj ⟨1, by omega⟩ using 2 <;> exact Fin.ext (Nat.mod_eq_of_lt (by omega)).symm
     obtain ⟨_, _, h1⟩ := h01'
     obtain ⟨_, _, h2⟩ := h12'
     have h02 : C ⟨0, by omega⟩ ≠ C ⟨2, by omega⟩ := fun h => by
@@ -3625,12 +3625,12 @@ lemma C12Rooted16_clique_insert_two_ears [DecidableEq V] {G : SimpleGraph V}
       · exact ⟨i, rfl⟩
       · exact ⟨i, pair_comm _ _⟩
     have he01 : (pairGraph 2 a b).Adj (C ⟨0, by omega⟩) (C ⟨1, by omega⟩) := by
-      convert hCadj ⟨0, by omega⟩ using 2; exact Fin.ext (Nat.mod_eq_of_lt (by omega)).symm
+      convert hCadj ⟨0, by omega⟩ using 2 <;> exact Fin.ext (Nat.mod_eq_of_lt (by omega)).symm
     have he12 : (pairGraph 2 a b).Adj (C ⟨1, by omega⟩) (C ⟨2, by omega⟩) := by
-      convert hCadj ⟨1, by omega⟩ using 2; exact Fin.ext (Nat.mod_eq_of_lt (by omega)).symm
+      convert hCadj ⟨1, by omega⟩ using 2 <;> exact Fin.ext (Nat.mod_eq_of_lt (by omega)).symm
     have heL0 : (pairGraph 2 a b).Adj (C ⟨L - 1, by omega⟩) (C ⟨0, by omega⟩) := by
-      convert hCadj ⟨L - 1, by omega⟩ using 2
-      apply Fin.ext; dsimp only; rw [show L - 1 + 1 = L by omega, Nat.mod_self]
+      convert hCadj ⟨L - 1, by omega⟩ using 2 <;>
+        (apply Fin.ext; dsimp only; rw [show L - 1 + 1 = L by omega, Nat.mod_self])
     obtain ⟨i1, hi1⟩ := hedge_idx _ _ he01
     obtain ⟨i2, hi2⟩ := hedge_idx _ _ he12
     obtain ⟨i3, hi3⟩ := hedge_idx _ _ heL0
@@ -3738,7 +3738,7 @@ lemma cycle_to_two_pq_arcs [DecidableEq V] {G : SimpleGraph V} {S : Finset V}
     · rw [h1get k (by omega), h1get (k + 1) hk]
       have hk' : k + 1 < d + 1 := h1len ▸ hk
       have hst := hC'adj ⟨k, by omega⟩
-      convert hst using 2; apply Fin.ext; dsimp only; exact (Nat.mod_eq_of_lt (by omega)).symm
+      convert hst using 2 <;> (apply Fin.ext; dsimp only; exact (Nat.mod_eq_of_lt (by omega)).symm)
   have h2sp : IsSimplePath G P2 := by
     refine ⟨List.nodup_iff_injective_getElem.mpr fun a b hEq => ?_,
       List.isChain_iff_getElem.mpr fun k hk => ?_⟩
@@ -5106,7 +5106,7 @@ lemma f11_no_three_ports [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj
       have hne1 : k.val ≠ 1 := fun h => hadj.ne (congrArg C' (Fin.ext h.symm))
       have hbad : ∀ t : ℕ, (ht : t < 11) → k.val = t →
           ¬ G.Adj (C' ⟨1, by omega⟩) (C' ⟨t, ht⟩) → False := fun t ht hkt hno =>
-        hno (by convert hadj using 2; exact Fin.ext hkt.symm)
+        hno (by convert hadj using 2 <;> exact Fin.ext hkt.symm)
       by_cases h4 : k.val = 4
       · exact (hbad 4 (by omega) h4 (gap_exchange_edge_forbidden hinj' hmem' hadj' hmax hno_omit hyS hyNC'
           (p1 := 0) (a := 1) (p2 := 3) (b := 4) (by omega) (by omega) (by omega) (by omega) h0 h3' (by omega) (fun r _ => hF' r))).elim
@@ -5153,7 +5153,7 @@ lemma f11_no_three_ports [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj
       have hne1 : k.val ≠ 1 := fun h => hadj.ne (congrArg C' (Fin.ext h.symm))
       have hbad : ∀ t : ℕ, (ht : t < 11) → k.val = t →
           ¬ G.Adj (C' ⟨1, by omega⟩) (C' ⟨t, ht⟩) → False := fun t ht hkt hno =>
-        hno (by convert hadj using 2; exact Fin.ext hkt.symm)
+        hno (by convert hadj using 2 <;> exact Fin.ext hkt.symm)
       by_cases h4 : k.val = 4
       · exact (hbad 4 (by omega) h4 (gap_exchange_edge_forbidden hinj' hmem' hadj' hmax hno_omit hyS hyNC'
           (p1 := 0) (a := 1) (p2 := 3) (b := 4) (by omega) (by omega) (by omega) (by omega) h0 h3' (by omega) (fun r _ => hF' r))).elim
@@ -5189,7 +5189,7 @@ lemma f11_no_three_ports [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj
       have hne2 : k.val ≠ 2 := fun h => hadj.ne (congrArg C' (Fin.ext h.symm))
       have hbad : ∀ t : ℕ, (ht : t < 11) → k.val = t →
           ¬ G.Adj (C' ⟨2, by omega⟩) (C' ⟨t, ht⟩) → False := fun t ht hkt hno =>
-        hno (by convert hadj using 2; exact Fin.ext hkt.symm)
+        hno (by convert hadj using 2 <;> exact Fin.ext hkt.symm)
       by_cases h4 : k.val = 4
       · exact (hbad 4 (by omega) h4 (gap_exchange_rev (by omega) hinj' hmem' hadj' hmax hno_omit hyS hyNC'
           (a := 2) (q1 := 3) (b := 4) (q2 := 6) (by omega) (by omega) (by omega) (by omega) (by omega) h3' h6 (by omega) (fun r _ => hF' r))).elim
@@ -5342,13 +5342,13 @@ lemma f11_no_three_ports [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj
           show k.val + 11 - s % 11 + s = k.val + 11 * (s / 11 + 1) by omega,
           Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt hk]
       · rintro ⟨k, rfl⟩; exact ⟨_, rfl⟩
-    exact hkill _ hinjS hmemS hadjS hFeqS (by convert hs1 using 2; apply Fin.ext; simp) hs2 hs3
+    exact hkill _ hinjS hmemS hadjS hFeqS (by convert hs1 using 2 <;> (apply Fin.ext; simp)) hs2 hs3
   have hcases : (a = 3 ∧ b = 7) ∨ (a = 4 ∧ b = 7) ∨ (a = 4 ∧ b = 8) ∨
                 (a = 3 ∧ b = 6) ∨ (a = 3 ∧ b = 8) ∨ (a = 5 ∧ b = 8) := by omega
   have hya_at : ∀ t : ℕ, (ht : t < 11) → a = t → G.Adj y (CR0 ⟨t, ht⟩) := fun t ht hat => by
-    convert hy_a using 2; exact Fin.ext hat.symm
+    convert hy_a using 2 <;> exact Fin.ext hat.symm
   have hyb_at : ∀ t : ℕ, (ht : t < 11) → b = t → G.Adj y (CR0 ⟨t, ht⟩) := fun t ht hbt => by
-    convert hy_b using 2; exact Fin.ext hbt.symm
+    convert hy_b using 2 <;> exact Fin.ext hbt.symm
   rcases hcases with ⟨ha3, hb7⟩ | ⟨ha4, hb7⟩ | ⟨ha4, hb8⟩ | ⟨ha3, hb6⟩ | ⟨ha3, hb8⟩ | ⟨ha5, hb8⟩
   · exact hno_344 CR0 hinj0 hmem0 hadj0 hFeq0 hy_0 (hya_at 3 (by omega) ha3) (hyb_at 7 (by omega) hb7)
   · exact hrot_use 4 3 7 (by omega) (by omega) hno_344 (hya_at 4 (by omega) ha4) (hyb_at 7 (by omega) hb7) hy_0
@@ -7022,7 +7022,7 @@ lemma f9_no_2333 [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
             rcases hr with ⟨h1, h2⟩ | ⟨h1, h2⟩
             · omega
             · exact hotherF r (hsafe r h1 h2).1 (hsafe r h1 h2).2)
-          (by convert hadj using 2; exact Fin.ext hkp.symm)
+          (by convert hadj using 2 <;> exact Fin.ext hkp.symm)
       by_cases h1 : k.val = g1 + 1
       · exact (hno_at g1 (g1 + 1) hg1 (by omega) (by omega) (by omega) hyg1 h1 (fun r hr1 hr2 => by omega)).elim
       by_cases h2 : k.val = g1 + 2
@@ -7042,9 +7042,9 @@ lemma f9_no_2333 [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
     have := hFdeg (C ⟨1, by omega⟩) hC1F; omega
   -- Dispatch the 3 explicit cases `(5, 8)`, `(6, 8)`, `(6, 9)` cleanly!
   rcases hab_case with ⟨ha5, hb8⟩ | ⟨ha6, hb8⟩ | ⟨ha6, hb9⟩
-  · have hm4 : C ⟨4, by omega⟩ ∉ F := h2gap_nf 3 (by omega) hy3 (by convert hya using 2; exact Fin.ext ha5.symm)
+  · have hm4 : C ⟨4, by omega⟩ ∉ F := h2gap_nf 3 (by omega) hy3 (by convert hya using 2 <;> exact Fin.ext ha5.symm)
     exact hkill ⟨4, by omega⟩ (by dsimp only; omega) hm4 5 8 (by omega) (by omega) (by omega) (by dsimp only; omega) (by dsimp only; omega)
-      (by convert hya using 2; exact Fin.ext ha5.symm) (by convert hyb using 2; exact Fin.ext hb8.symm)
+      (by convert hya using 2 <;> exact Fin.ext ha5.symm) (by convert hyb using 2 <;> exact Fin.ext hb8.symm)
       (fun k hk1 hk2 hk4 hk6 hk7 hk9 hk10 => by
         dsimp only at hk4; have hk := k.isLt
         have hc : k.val = 0 ∨ k.val = 3 ∨ k.val = 5 ∨ k.val = 8 := by omega
@@ -7053,10 +7053,10 @@ lemma f9_no_2333 [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
         · exact mem_insert.mpr (Or.inr (mem_insert.mpr (Or.inl (congrArg C (Fin.ext h)))))
         · exact mem_insert.mpr (Or.inr (mem_insert.mpr (Or.inr (mem_insert.mpr (Or.inl (congrArg C (Fin.ext (h.trans ha5.symm))))))))
         · exact mem_insert.mpr (Or.inr (mem_insert.mpr (Or.inr (mem_insert.mpr (Or.inr (mem_singleton.mpr (congrArg C (Fin.ext (h.trans hb8.symm))))))))))
-  · have hm7 : C ⟨7, by omega⟩ ∉ F := h2gap_nf 6 (by omega) (by convert hya using 2; exact Fin.ext ha6.symm)
-      (by convert hyb using 2; exact Fin.ext hb8.symm)
+  · have hm7 : C ⟨7, by omega⟩ ∉ F := h2gap_nf 6 (by omega) (by convert hya using 2 <;> exact Fin.ext ha6.symm)
+      (by convert hyb using 2 <;> exact Fin.ext hb8.symm)
     exact hkill ⟨7, by omega⟩ (by dsimp only; omega) hm7 3 8 (by omega) (by omega) (by omega) (by dsimp only; omega) (by dsimp only; omega)
-      hy3 (by convert hyb using 2; exact Fin.ext hb8.symm)
+      hy3 (by convert hyb using 2 <;> exact Fin.ext hb8.symm)
       (fun k hk1 hk2 hk7 hk4 hk5 hk9 hk10 => by
         dsimp only at hk7; have hk := k.isLt
         have hc : k.val = 0 ∨ k.val = 3 ∨ k.val = 6 ∨ k.val = 8 := by omega
@@ -7065,10 +7065,10 @@ lemma f9_no_2333 [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
         · exact mem_insert.mpr (Or.inr (mem_insert.mpr (Or.inl (congrArg C (Fin.ext h)))))
         · exact mem_insert.mpr (Or.inr (mem_insert.mpr (Or.inr (mem_insert.mpr (Or.inl (congrArg C (Fin.ext (h.trans ha6.symm))))))))
         · exact mem_insert.mpr (Or.inr (mem_insert.mpr (Or.inr (mem_insert.mpr (Or.inr (mem_singleton.mpr (congrArg C (Fin.ext (h.trans hb8.symm))))))))))
-  · have hm10 : C ⟨10, by omega⟩ ∉ F := h2gap_nf 9 (by omega) (by convert hyb using 2; exact Fin.ext hb9.symm)
+  · have hm10 : C ⟨10, by omega⟩ ∉ F := h2gap_nf 9 (by omega) (by convert hyb using 2 <;> exact Fin.ext hb9.symm)
       (by convert hy0 using 2)
     exact hkill ⟨10, by omega⟩ (by dsimp only; omega) hm10 3 6 (by omega) (by omega) (by omega) (by dsimp only; omega) (by dsimp only; omega)
-      hy3 (by convert hya using 2; exact Fin.ext ha6.symm)
+      hy3 (by convert hya using 2 <;> exact Fin.ext ha6.symm)
       (fun k hk1 hk2 hk10 hk4 hk5 hk7 hk8 => by
         dsimp only at hk10; have hk := k.isLt
         have hc : k.val = 0 ∨ k.val = 3 ∨ k.val = 6 ∨ k.val = 9 := by omega
@@ -7659,8 +7659,8 @@ lemma f9_ports_structure [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj
       let d := cycFwd 11 g3 g4
       obtain ⟨hinjR, hmemR, hadjR⟩ := HasCycleIn.rotate (by omega) hinj hCmem hCadj g3.val
       let CR : Fin 11 → V := fun i => C ⟨(i.val + g3.val) % 11, Nat.mod_lt _ (by omega)⟩
-      have hCR_0 : G.Adj y (CR ⟨0, by omega⟩) := by convert h3a using 2; apply Fin.ext; dsimp only; rw [Nat.zero_add, Nat.mod_eq_of_lt g3.isLt]
-      have hCR_3 : G.Adj y (CR ⟨3, by omega⟩) := by convert h3b using 2; apply Fin.ext; dsimp only; rw [Nat.add_comm]
+      have hCR_0 : G.Adj y (CR ⟨0, by omega⟩) := by convert h3a using 2 <;> (apply Fin.ext; dsimp only; rw [Nat.zero_add, Nat.mod_eq_of_lt g3.isLt])
+      have hCR_3 : G.Adj y (CR ⟨3, by omega⟩) := by convert h3b using 2 <;> (apply Fin.ext; dsimp only; rw [Nat.add_comm])
       have hCR_d : G.Adj y (CR ⟨d, by omega⟩) := by
         convert h4a using 2; apply Fin.ext; dsimp only [d]; have h1 := g3.isLt; have h2 := g4.isLt
         by_cases hle : g3.val ≤ g4.val
@@ -7673,7 +7673,7 @@ lemma f9_ports_structure [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj
         · rw [cycFwd_eq_sub_of_le hle, show g4.val - g3.val + 4 + g3.val = g4.val + 4 by omega]
         · rw [cycFwd_eq_of_gt (by omega), show g4.val + 11 - g3.val + 4 + g3.val = (g4.val + 4) + 11 by omega, Nat.add_mod_right]
       have hCR_3F : ∀ t : ℕ, (ht : t < 11) → (t = 1 ∨ t = 2) → CR ⟨t, ht⟩ ∈ F := fun t ht h12' => by
-        convert h3F t (by omega) (by omega) using 2; apply Fin.ext; dsimp only; rw [Nat.add_comm]
+        convert h3F t (by omega) (by omega) using 2 <;> (apply Fin.ext; dsimp only; rw [Nat.add_comm])
       have hCR_4F : ∀ t : ℕ, (ht : t < 11) → (t = d + 1 ∨ t = d + 2 ∨ t = d + 3) → CR ⟨t, ht⟩ ∈ F := fun t ht h123 => by
         have hstep := h4F (t - d) (by omega) (by omega)
         convert hstep using 2; apply Fin.ext; dsimp only [d] at h123 ⊢; have h1 := g3.isLt; have h2 := g4.isLt
@@ -8104,11 +8104,11 @@ lemma f9_ports_structure [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj
       rcases hqy34 with hqy3 | hqy4 <;> rcases hqw34 with hqw3 | hqw4
       · exact hqq (Fin.ext (hqy3.trans hqw3.symm))
       · exact hmake12 y w hyS hwS hwy.symm (fun r => hyNC _) (fun r => hwNC _)
-          (by convert hyq_adj using 2; exact Fin.ext hqy3.symm) hy9'
-          (by convert hwq_adj using 2; exact Fin.ext hqw4.symm) hw0'
+          (by convert hyq_adj using 2 <;> exact Fin.ext hqy3.symm) hy9'
+          (by convert hwq_adj using 2 <;> exact Fin.ext hqw4.symm) hw0'
       · exact hmake12 w y hwS hyS hwy (fun r => hwNC _) (fun r => hyNC _)
-          (by convert hwq_adj using 2; exact Fin.ext hqw3.symm) hw9'
-          (by convert hyq_adj using 2; exact Fin.ext hqy4.symm) hy0'
+          (by convert hwq_adj using 2 <;> exact Fin.ext hqw3.symm) hw9'
+          (by convert hyq_adj using 2 <;> exact Fin.ext hqy4.symm) hy0'
       · exact hqq (Fin.ext (hqy4.trans hqw4.symm))
   -- Now compare `E4 = {i1m, i1p, i2m, i2p}`: either all 4 are distinct (so `Mw = E4 = My`) or `i1, i2` are at distance 2!
   by_cases hc1 : i1p = i2m

@@ -969,8 +969,8 @@ private lemma list_to_hasCycleIn {G : SimpleGraph V} {S : Finset V} {L : List V}
     by_cases hlast : i.val + 1 < L.length
     · have hstep := List.isChain_iff_getElem.mp hch i.val hlast
       dsimp only [v]
-      convert hstep using 2
-      exact Nat.mod_eq_of_lt hlast
+      convert hstep using 2 <;>
+        exact Nat.mod_eq_of_lt hlast
     · have htop : i.val + 1 = L.length := by omega
       have hmod : (i.val + 1) % L.length = 0 := by rw [htop, Nat.mod_self]
       dsimp only [v]
@@ -3348,8 +3348,8 @@ private lemma isFixedEar_sound {G : SimpleGraph V} {S : Finset V} {m p d : ℕ}
       have hb_lt : b < m := nat_ble_succ_eq.mp hbm
       have hcyc : isCycleEdgeFast m a b = true := by simp only [isCycleEdgeFast, ham, hbm]; exact hfix
       rcases (isCycleEdgeFast_iff ha_lt hb_lt).mp hcyc with h1 | h2
-      · have hst := hsk.cycAdj ⟨a, ha_lt⟩; convert hst using 2; exact Fin.ext (by dsimp only; exact h1.symm)
-      · have hst := (hsk.cycAdj ⟨b, hb_lt⟩).symm; convert hst using 2; exact Fin.ext (by dsimp only; exact h2.symm)
+      · have hst := hsk.cycAdj ⟨a, ha_lt⟩; convert hst using 2 <;> exact Fin.ext (by dsimp only; exact h1.symm)
+      · have hst := (hsk.cycAdj ⟨b, hb_lt⟩).symm; convert hst using 2 <;> exact Fin.ext (by dsimp only; exact h2.symm)
     | false =>
       rw [hbm] at hfix
       cases ha0 : Nat.beq a 0 with
@@ -4580,12 +4580,12 @@ private lemma checkEarLink2Cert_sound [DecidableEq V] {G : SimpleGraph V} [Decid
       · have hlt : u < J := mem_range.mp (mem_filter.mp h1).1
         have hadj : G.Adj x (φ ⟨u, hlt⟩) := by have h := (mem_filter.mp h1).2; rwa [dite_eq_left hlt] at h
         refine ⟨by omega, fun _ => ?_, fun hge => by omega⟩
-        convert hadj using 2; exact Fin.ext (Nat.mod_eq_of_lt hlt)
+        convert hadj using 2 <;> exact Fin.ext (Nat.mod_eq_of_lt hlt)
       · obtain ⟨j, hj2, rfl⟩ := mem_image.mp h2
         have hlt : j < J := mem_range.mp (mem_filter.mp hj2).1
         have hadj : G.Adj y (φ ⟨j, hlt⟩) := by have h := (mem_filter.mp hj2).2; rwa [dite_eq_left hlt] at h
         refine ⟨by omega, fun hlt' => by omega, fun _ => ?_⟩
-        convert hadj using 2; exact Fin.ext (by dsimp only; rw [Nat.add_mod_right, Nat.mod_eq_of_lt hlt])
+        convert hadj using 2 <;> exact Fin.ext (by dsimp only; rw [Nat.add_mod_right, Nat.mod_eq_of_lt hlt])
     refine checkCert_sound data.cert (rangeDown (Nat.add J J) []) k hcert K (fun _ _ => rfl)
       (fun u hu => mem_rangeDown (J + J) [] u (Or.inl (by have := (hKdecode u hu).1; omega))) ?_
     intro u hu v hv huv
@@ -4745,14 +4745,14 @@ private lemma ear_close_short_or_long [DecidableEq V] {G : SimpleGraph V} {S : F
     intro r hr; rw [hPget r (by omega), hPget (r + 1) hr]
     by_cases h0 : r = 0
     · rw [dite_eq_left h0, dite_eq_right (by omega), dite_eq_left (by omega)]
-      convert hsk.earStart using 2; exact Fin.ext (by dsimp only; omega)
+      convert hsk.earStart using 2 <;> exact Fin.ext (by dsimp only; omega)
     · by_cases hltp : r < p
       · rw [dite_eq_right h0, dite_eq_left (by omega), dite_eq_right (by omega), dite_eq_left (by omega)]
         have hst := hsk.earStep (r - 1) (by omega)
         convert hst using 2 <;> exact Fin.ext (by dsimp only; omega)
       · have hrp : r = p := by omega
         rw [dite_eq_right h0, dite_eq_left (by omega), dite_eq_right (by omega), dite_eq_right (by omega)]
-        convert hsk.earEnd using 2; exact Fin.ext (by dsimp only; omega)
+        convert hsk.earEnd using 2 <;> exact Fin.ext (by dsimp only; omega)
   have hPmem : ∀ x ∈ P, x ∈ S := fun x hx => by
     obtain ⟨r, hr, rfl⟩ := List.mem_iff_getElem.mp hx
     rw [hPget r hr]; split_ifs <;> exact hsk.mem _
@@ -4923,7 +4923,7 @@ private lemma ear_to_skeleton [DecidableEq V] {G : SimpleGraph V} {S : Finset V}
         dsimp only [φ]
         rw [dite_eq_left (by omega), dite_eq_right (by omega), hc'0, List.head_eq_getElem]
         have hst := List.isChain_iff_getElem.mp hE.2 0 (by omega)
-        convert hst using 2; omega
+        convert hst using 2 <;> omega
       earEnd := by
         dsimp only [φ]
         rw [dite_eq_right (by omega), dite_eq_left (by omega), hc'd, List.getLast_eq_getElem]

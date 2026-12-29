@@ -268,7 +268,7 @@ private lemma r9Path_close_cycle {α β : Type*} [DecidableEq β] {R : α → β
     · rw [dite_eq_left hlt]
       have hnext : (r.val + 1) % (s + 1) = r.val + 1 := Nat.mod_eq_of_lt (by omega)
       refine ⟨P.hL ⟨r.val, hlt⟩, ?_⟩
-      convert P.hR ⟨r.val, hlt⟩ using 2; exact Fin.ext (by dsimp only; exact hnext)
+      convert P.hR ⟨r.val, hlt⟩ using 2 <;> exact Fin.ext (by dsimp only; exact hnext)
     · rw [dite_eq_right hlt]
       have hrs : r = ⟨s, by omega⟩ := Fin.ext (by dsimp only; omega)
       have hwrap : (⟨(r.val + 1) % (s + 1), Nat.mod_lt _ (by omega)⟩ : Fin (s + 1)) = ⟨0, by omega⟩ :=
@@ -319,7 +319,7 @@ private lemma r9_extend_of_closed_path {U : Finset W} (hU : U.card = 9)
       · rw [dite_eq_left hlt]
         have hnext : (r.val + 1) % (s + 1) = r.val + 1 := Nat.mod_eq_of_lt (by omega)
         refine ⟨P.hL ⟨r.val, hlt⟩, ?_⟩
-        convert P.hR ⟨r.val, hlt⟩ using 2; exact Fin.ext (by dsimp only; exact hnext)
+        convert P.hR ⟨r.val, hlt⟩ using 2 <;> exact Fin.ext (by dsimp only; exact hnext)
       · rw [dite_eq_right hlt]
         have hrs : r = ⟨s, by omega⟩ := Fin.ext (by dsimp only; omega)
         have hwrap : (⟨(r.val + 1) % (s + 1), Nat.mod_lt _ (by omega)⟩ : Fin (s + 1)) = ⟨0, by omega⟩ :=
@@ -476,7 +476,7 @@ private lemma r9_path_disj_and_bounds {U : Finset W} (hU : U.card = 9)
   have h0D : (⟨0, by omega⟩ : Fin (s + 1)) ∈ r9PathD R P :=
     mem_filter.mpr ⟨mem_univ _, by dsimp only; omega, P.hL ⟨0, by omega⟩⟩
   have hsE : (⟨s, by omega⟩ : Fin (s + 1)) ∈ r9PathE R P :=
-    mem_filter.mpr ⟨mem_univ _, by dsimp only; omega, by convert P.hR ⟨s - 1, by omega⟩ using 2; exact Fin.ext (by dsimp only; omega)⟩
+    mem_filter.mpr ⟨mem_univ _, by dsimp only; omega, by convert P.hR ⟨s - 1, by omega⟩ using 2 <;> exact Fin.ext (by dsimp only; omega)⟩
   let S : Finset (Fin (s + 1)) := insert ⟨0, by omega⟩ (insert ⟨s, by omega⟩ (r9PathD R P ∩ r9PathE R P))
   have h0NotDE : (⟨0, by omega⟩ : Fin (s + 1)) ∉ r9PathD R P ∩ r9PathE R P := by
     intro h; have := (mem_filter.mp (mem_inter.mp h).2).2.1; dsimp only at this; omega
@@ -573,7 +573,7 @@ private lemma r9_max_path_is_spanning {U : Finset W} (hU : U.card = 9)
   have h0D : (⟨0, by omega⟩ : Fin (s + 1)) ∈ r9PathD R P :=
     mem_filter.mpr ⟨mem_univ _, by dsimp only; omega, P.hL ⟨0, by omega⟩⟩
   have hsE : (⟨s, by omega⟩ : Fin (s + 1)) ∈ r9PathE R P :=
-    mem_filter.mpr ⟨mem_univ _, by dsimp only; omega, by convert P.hR ⟨s - 1, by omega⟩ using 2; exact Fin.ext (by dsimp only; omega)⟩
+    mem_filter.mpr ⟨mem_univ _, by dsimp only; omega, by convert P.hR ⟨s - 1, by omega⟩ using 2 <;> exact Fin.ext (by dsimp only; omega)⟩
   have h0NotDE : (⟨0, by omega⟩ : Fin (s + 1)) ∉ r9PathD R P ∩ r9PathE R P := by
     intro h; have := (mem_filter.mp (mem_inter.mp h).2).2.1; dsimp only at this; omega
   have hsNotDE : (⟨s, by omega⟩ : Fin (s + 1)) ∉ r9PathD R P ∩ r9PathE R P := by
@@ -645,11 +645,11 @@ private lemma r9_max_path_is_spanning {U : Finset W} (hU : U.card = 9)
       · refine ⟨r9RevPath P, ?_, r9RevPath_pathI P, ?_⟩
         · dsimp only [r9RevPath]; congr 1
         · ext a; simp only [mem_image, mem_univ, true_and, r9RevPath]
-          exact ⟨fun ⟨r, hr⟩ => ⟨_, hr⟩, fun ⟨r, hr⟩ => ⟨⟨s - r.val, by omega⟩, by convert hr using 2; exact Fin.ext (by dsimp only; omega)⟩⟩
+          exact ⟨fun ⟨r, hr⟩ => ⟨_, hr⟩, fun ⟨r, hr⟩ => ⟨⟨s - r.val, by omega⟩, by convert hr using 2 <;> exact Fin.ext (by dsimp only; omega)⟩⟩
       · have hiD := (mem_inter.mp hiDE).1
         obtain ⟨hiLt, hRi⟩ := (mem_filter.mp hiD).2
         have hRs : R (P.x ⟨s, by omega⟩) (P.y ⟨s - 1, by omega⟩) := by
-          convert P.hR ⟨s - 1, by omega⟩ using 2; exact Fin.ext (by dsimp only; omega)
+          convert P.hR ⟨s - 1, by omega⟩ using 2 <;> exact Fin.ext (by dsimp only; omega)
         refine ⟨r9RotatePath P i ⟨s, by omega⟩ hiLt hRi hRs,
           r9RotatePath_x0 P i ⟨s, by omega⟩ hiLt hRi hRs,
           r9RotatePath_pathI P i ⟨s, by omega⟩ hiLt hRi hRs, ?_⟩
@@ -1285,7 +1285,7 @@ private lemma r9_case_zero_ext {U : Finset W} (hU : U.card = 9)
       have hsub : ({c1, c2} : Finset U) ⊆ I.filter (R (P.x rX)) := by
         intro c hc; simp only [mem_insert, mem_singleton] at hc; rcases hc with rfl | rfl
         · refine mem_filter.mpr ⟨hPI ▸ mem_image.mpr ⟨_, mem_univ _, rfl⟩, ?_⟩
-          convert P.hR ⟨rX.val - 1, by omega⟩ using 2; exact Fin.ext (by dsimp only; omega)
+          convert P.hR ⟨rX.val - 1, by omega⟩ using 2 <;> exact Fin.ext (by dsimp only; omega)
         · exact mem_filter.mpr ⟨hPI ▸ mem_image.mpr ⟨_, mem_univ _, rfl⟩, P.hL ⟨rX.val, hr4⟩⟩
       calc 2 = ({c1, c2} : Finset U).card := (card_pair hc12).symm
         _ ≤ _ := card_le_card hsub
@@ -1633,11 +1633,11 @@ private lemma r9_case_common_pos {U : Finset W} (hU : U.card = 9)
       have hc1D : c1 ∈ r9PathD R Q1 := by
         refine mem_filter.mpr ⟨mem_univ _, by dsimp only [c1]; omega, ?_⟩
         dsimp only [Q1, r9RevPath, c1]
-        convert hRc0E using 2; exact Fin.ext (by dsimp only; omega)
+        convert hRc0E using 2 <;> exact Fin.ext (by dsimp only; omega)
       have hc1E : c1 ∈ r9PathE R Q1 := by
         refine mem_filter.mpr ⟨mem_univ _, by dsimp only [c1]; omega, ?_⟩
         dsimp only [Q1, r9RevPath, c1]
-        convert hRc0D using 2; exact Fin.ext (by dsimp only; omega)
+        convert hRc0D using 2 <;> exact Fin.ext (by dsimp only; omega)
       exact ⟨Q1, hQ1I, hQ1_5, c1, mem_inter.mpr ⟨hc1D, hc1E⟩⟩
   obtain ⟨Q1, hQ1I, hQ1_5, c1, hc1DE⟩ := hex_Q1
   obtain ⟨_, heach1_Q1, _, _⟩ := r9_pos_ext_equalities hU hdeg hno hI_card hpos Q1 hQ1I
@@ -1773,7 +1773,7 @@ private lemma r9_case_common_pos {U : Finset W} (hU : U.card = 9)
           have hba : bL = a := hm.resolve_right (fun h => by have := congrArg Fin.val h; dsimp only [bL] at this; omega)
           have hpI : Q.y ⟨b.val - 1, by omega⟩ ∈ I := by rw [← hQI]; exact mem_image.mpr ⟨_, mem_univ _, rfl⟩
           exact hnoSh (Q.y ⟨b.val - 1, by omega⟩) hpI
-            ⟨by rw [← hba]; exact Q.hL ⟨b.val - 1, by omega⟩, by convert Q.hR ⟨b.val - 1, by omega⟩ using 2; exact Fin.ext (by dsimp only; omega)⟩
+            ⟨by rw [← hba]; exact Q.hL ⟨b.val - 1, by omega⟩, by convert Q.hR ⟨b.val - 1, by omega⟩ using 2 <;> exact Fin.ext (by dsimp only; omega)⟩
         have hbR_D : bR ∈ Dpos := by
           by_contra hnot
           have hm : bR ∈ ({a, b} : Finset (Fin 6)) := hEq2 ▸ mem_sdiff.mpr ⟨mem_univ _, hnot⟩
@@ -1785,7 +1785,7 @@ private lemma r9_case_common_pos {U : Finset W} (hU : U.card = 9)
         by_cases hLne : bL ≠ dj
         · let p := Q.y ⟨b.val - 1, by omega⟩
           have hpI : p ∈ I := hQI ▸ mem_image.mpr ⟨_, mem_univ _, rfl⟩
-          have hRb : R (Q.x b) p := by convert Q.hR ⟨b.val - 1, by omega⟩ using 2; exact Fin.ext (by dsimp only; omega)
+          have hRb : R (Q.x b) p := by convert Q.hR ⟨b.val - 1, by omega⟩ using 2 <;> exact Fin.ext (by dsimp only; omega)
           exact hclose_D4 dj bL a b wj wi p p hdjD hbL_D hLne.symm haD hbD hab hpI
             hwji (fun h => (mem_sdiff.mp hwjO).2 (h ▸ hpI)) (fun h => (mem_sdiff.mp hwiO).2 (h ▸ hpI))
             (Or.inl hwjO) (Or.inl hwiO) (Or.inr rfl)

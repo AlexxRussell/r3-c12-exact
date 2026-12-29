@@ -335,7 +335,7 @@ private lemma f8_two_ears_diff_pairs [DecidableEq V] {G : SimpleGraph V} [Decida
         have := hval_adj ⟨idx + 1, by omega⟩ (by dsimp only; omega) (by dsimp only; omega)
           (by dsimp only; rw [Nat.mod_eq_of_lt (by omega)]; omega)
           (by dsimp only; rw [Nat.mod_eq_of_lt (by omega)]; omega)
-        convert this using 2; apply Fin.ext; dsimp only; rw [Nat.mod_eq_of_lt (by omega)]⟩
+        convert this using 2 <;> (apply Fin.ext; dsimp only; rw [Nat.mod_eq_of_lt (by omega)])⟩
   have hB_sp : IsSimplePath G B := by
     refine ⟨(List.nodup_ofFn).mpr (fun i j hEq => Fin.ext (by
       have := congrArg Fin.val (hval_inj ⟨k.val + 1 + i.val, by omega⟩ ⟨k.val + 1 + j.val, by omega⟩
@@ -346,7 +346,7 @@ private lemma f8_two_ears_diff_pairs [DecidableEq V] {G : SimpleGraph V} [Decida
         have := hval_adj ⟨k.val + 1 + idx, by omega⟩ (by dsimp only; omega) (by dsimp only; omega)
           (by dsimp only; rw [Nat.mod_eq_of_lt (by omega)]; omega)
           (by dsimp only; rw [Nat.mod_eq_of_lt (by omega)]; omega)
-        convert this using 2; apply Fin.ext; dsimp only; rw [Nat.mod_eq_of_lt (by omega)]; omega⟩
+        convert this using 2 <;> (apply Fin.ext; dsimp only; rw [Nat.mod_eq_of_lt (by omega)]; omega)⟩
   have hA_F : ∀ x ∈ A, x ∈ F := fun x hx => by
     obtain ⟨i, rfl⟩ := List.mem_ofFn.mp hx; exact hval_memF _ (by dsimp only; omega) (by dsimp only; omega)
   have hB_F : ∀ x ∈ B, x ∈ F := fun x hx => by
@@ -1996,7 +1996,7 @@ private lemma rooted_case_f8_nontriv [DecidableEq V] {G : SimpleGraph V} [Decida
             simp only [A, List.length_ofFn, List.getElem_ofFn] at hidx ⊢
             have hadj := hφ_adj ⟨idx + 1, by omega⟩
             have h1 := hπ_adj _ _ (hφ_nz _ (by dsimp only; omega)) (hφ_nz _ (by dsimp only; rw [Nat.mod_eq_of_lt (by omega)]; omega)) hadj
-            convert h1 using 2; congr 1; apply Fin.ext; dsimp only; rw [Nat.mod_eq_of_lt (by omega)]⟩
+            convert h1 using 2 <;> (congr 1; apply Fin.ext; dsimp only; rw [Nat.mod_eq_of_lt (by omega)])⟩
         let Q0 : List V := if π (φ ⟨10, by omega⟩) = p0 then P0 else P0.reverse
         have hQ0ne : Q0 ≠ [] := by dsimp only [Q0]; split_ifs; exact hP0ne; exact List.reverse_ne_nil_iff.mpr hP0ne
         have hQ0sp : IsSimplePath G Q0 := by
@@ -4234,7 +4234,7 @@ private lemma f7_reverse_deletion_order [DecidableEq V] {G : SimpleGraph V} [Dec
       degIn G (F ∪ (univ.filter fun j : Fin 9 => j.val < i.val).image v) (v i) ≤ 4 := fun i => by
     have h1 := hdeg ⟨i.val, by omega⟩
     rw [← htake_eq i.val (by omega)]
-    unfold degIn; convert h1 using 2; ext x; simp [v]
+    unfold degIn; convert h1 using 2 <;> (ext x; simp [v])
   have hEF21 : edgeCountIn G F ≤ 21 := by have := edgeCountIn_le_choose_two G F; rw [hF7] at this; omega
   have hsum36 : ∑ i : Fin 9, degIn G (F ∪ (univ.filter fun j : Fin 9 => j.val < i.val).image v) (v i) ≤ 36 := by
     calc _ ≤ ∑ _i : Fin 9, 4 := sum_le_sum fun i _ => hdeg4 i

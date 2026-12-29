@@ -244,10 +244,10 @@ private lemma m13Forb_sound [DecidableEq V] {G : SimpleGraph V} {S : Finset V}
   have hsum : cwDist 13 u v + cwDist 13 v u = 13 := by
     change (v + 13 - u) % 13 + (u + 13 - v) % 13 = 13
     omega
-  have hne1 : cwDist 13 u v ≠ 1 := fun h1 => hmax 14 (by omega) (by convert hcyc1 using 1; omega)
-  have hne12 : cwDist 13 u v ≠ 12 := fun h12 => hmax 14 (by omega) (by convert hcyc2 using 1; omega)
-  have hne3 : cwDist 13 u v ≠ 3 := fun h3 => hno12 (by convert hcyc1 using 1; omega)
-  have hne10 : cwDist 13 u v ≠ 10 := fun h10 => hno12 (by convert hcyc2 using 1; omega)
+  have hne1 : cwDist 13 u v ≠ 1 := fun h1 => hmax 14 (by omega) (by convert hcyc1 using 1 <;> omega)
+  have hne12 : cwDist 13 u v ≠ 12 := fun h12 => hmax 14 (by omega) (by convert hcyc2 using 1 <;> omega)
+  have hne3 : cwDist 13 u v ≠ 3 := fun h3 => hno12 (by convert hcyc1 using 1 <;> omega)
+  have hne10 : cwDist 13 u v ≠ 10 := fun h10 => hno12 (by convert hcyc2 using 1 <;> omega)
   have hbeq_f : ∀ s t : ℕ, s ≠ t → Nat.beq s t = false := fun s t hne => by
     cases hb : Nat.beq s t
     · rfl

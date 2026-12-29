@@ -1074,7 +1074,7 @@ private lemma exists_minimal_cut_side_in_R [DecidableEq V] {R : SimpleGraph V} {
     have hpen_adj : R.Adj pen (P.getLast hPne) := by
       rw [List.getLast_eq_getElem]
       have hst := List.isChain_iff_getElem.mp hPsp.2 (P.length - 2) (by omega)
-      convert hst using 2; omega
+      convert hst using 2 <;> omega
     have hlast_eq_z : P.getLast hPne = z := by
       by_contra hnez
       exact hAcut pen hpenA (P.getLast hPne)
@@ -3902,10 +3902,10 @@ private lemma skel4_nospoke_comp_no_ear4 [DecidableEq V]
           have ⟨hu7, hu10⟩ := hboth_adj u huJ hdu2
           have ⟨hv7, hv10⟩ := hboth_adj v hvJ hdv2
           refine ⟨⟨hid2225, u, v, hJeq, hRuv, ?_, ?_, ?_, ?_⟩, ha5, ha_eq_r ▸ ha5⟩
-          · convert hu7 using 2; exact Fin.ext hi1_7.symm
-          · convert hu10 using 2; exact Fin.ext hi2_10.symm
-          · convert hv7 using 2; exact Fin.ext hi1_7.symm
-          · convert hv10 using 2; exact Fin.ext hi2_10.symm
+          · convert hu7 using 2 <;> exact Fin.ext hi1_7.symm
+          · convert hu10 using 2 <;> exact Fin.ext hi2_10.symm
+          · convert hv7 using 2 <;> exact Fin.ext hi1_7.symm
+          · convert hv10 using 2 <;> exact Fin.ext hi2_10.symm
       · -- Star `3 ≤ J.card`: `aJ = rJ ≤ 2 * J.card`, so `2 * rJ + aJ = 3 * aJ ≤ 6 * J.card`!
         left
         have hEJ : edgeCountIn R J ≤ J.card - 1 := by
@@ -4248,7 +4248,7 @@ private lemma skel4_nospoke_comp_with_ear4 [DecidableEq V]
       have hxt : R.Adj x (Q.getLast hQne) := by
         dsimp only [x]; rw [List.getElem_dropLast, List.getLast_eq_getElem]
         have hst := List.isChain_iff_getElem.mp hQsp.2 (Q.length - 2) (by omega)
-        convert hst using 2; omega
+        convert hst using 2 <;> omega
       rcases mem_insert.mp hQlast with h1 | h2
       · exact Or.inl ⟨x, hxL, h1 ▸ hxt⟩
       · rcases mem_insert.mp h2 with h3 | h4
@@ -4364,7 +4364,7 @@ private lemma skel4_nospoke_comp_with_ear4 [DecidableEq V]
         have hxw : R.Adj x (Q.getLast hQne) := by
           dsimp only [x]; rw [List.getLast_eq_getElem]
           have hst := List.isChain_iff_getElem.mp hQsp.2 (Q.length - 2) (by omega)
-          convert hst using 2; omega
+          convert hst using 2 <;> omega
         have hw_ST := hL_out_ST x hxL (Q.getLast hQne) hQlast hxw
         have hw_nb : Q.getLast hQne ≠ b := (mem_erase.mp (hPmem _ (hQsub _ (List.getLast_mem hQne)))).1
         rcases mem_union.mp hw_ST with hwS | hwT
@@ -5548,9 +5548,9 @@ private lemma skel4_nospoke_all_comps_cls [DecidableEq V]
           rw [← hS'_eq]
           exact w2225_no_nonport_ear4_d0 ctx hdelR hsk' hmax (hS'_eq.symm ▸ haS) (hS'_eq.symm ▸ hbS) (hS'_eq.symm ▸ hcS)
             hab_ne hac_ne hbc_ne
-            (by convert ctx.hRG hpa using 1; exact congrArg φ (Fin.ext (by rw [h6]; rfl)))
+            (by convert ctx.hRG hpa using 1 <;> exact congrArg φ (Fin.ext (by rw [h6]; rfl)))
             (ctx.hRG hab) (ctx.hRG hbc)
-            (by convert ctx.hRG hcq using 1; exact congrArg φ (Fin.ext (by rw [h10]; rfl)))
+            (by convert ctx.hRG hcq using 1 <;> exact congrArg φ (Fin.ext (by rw [h10]; rfl)))
       have hSc12 : S.card = 12 := hScard
       omega
 

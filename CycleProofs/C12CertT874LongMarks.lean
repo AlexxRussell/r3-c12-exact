@@ -928,8 +928,8 @@ private lemma list_to_hasCycleIn {G : SimpleGraph V} {S : Finset V} {L : List V}
     by_cases hlast : i.val + 1 < L.length
     · have hstep := List.isChain_iff_getElem.mp hch i.val hlast
       dsimp only [v]
-      convert hstep using 2
-      exact Nat.mod_eq_of_lt hlast
+      convert hstep using 2 <;>
+        exact Nat.mod_eq_of_lt hlast
     · have htop : i.val + 1 = L.length := by omega
       have hmod : (i.val + 1) % L.length = 0 := by rw [htop, Nat.mod_self]
       dsimp only [v]
@@ -2385,8 +2385,8 @@ private lemma isFixedMarked_sound {G : SimpleGraph V} {m : ℕ} {mask : List ℕ
       cases h2 : Nat.ble (Nat.add b 1) m <;> rw [h2] at hcyc; cases hcyc; exact nat_ble_succ_eq.mp h2
     rw [dite_eq_left ha_lt, dite_eq_left hb_lt]
     rcases (isCycleEdgeFast_iff ha_lt hb_lt).mp hcyc with h1 | h2
-    · have hst := hc_adj ⟨a, ha_lt⟩; convert hst using 2; exact Fin.ext h1.symm
-    · have hst := (hc_adj ⟨b, hb_lt⟩).symm; convert hst using 2; exact Fin.ext h2.symm
+    · have hst := hc_adj ⟨a, ha_lt⟩; convert hst using 2 <;> exact Fin.ext h1.symm
+    · have hst := (hc_adj ⟨b, hb_lt⟩).symm; convert hst using 2 <;> exact Fin.ext h2.symm
   | false =>
     rw [hcyc] at hfix
     cases ham : Nat.beq a m with
@@ -2632,12 +2632,12 @@ private lemma cycle_chordSet_spec [DecidableEq V] {G : SimpleGraph V} [Decidable
           · rw [dite_eq_left h]
             refine mem_filter.mpr ⟨mem_product.mpr ⟨mem_univ _, mem_univ _⟩, by dsimp only; omega, ?_, ?_⟩
             · exact (isCycleEdgeFast_iff i.isLt h).mpr (Or.inl (Nat.mod_eq_of_lt h))
-            · have hst := hc_adj i; convert hst using 2; exact Fin.ext (Nat.mod_eq_of_lt h).symm
+            · have hst := hc_adj i; convert hst using 2 <;> exact Fin.ext (Nat.mod_eq_of_lt h).symm
           · rw [dite_eq_right h]
             have him : i.val + 1 = m := by have := i.isLt; omega
             refine mem_filter.mpr ⟨mem_product.mpr ⟨mem_univ _, mem_univ _⟩, by dsimp only; omega, ?_, ?_⟩
             · exact (isCycleEdgeFast_iff (by omega) i.isLt).mpr (Or.inr (by rw [him, Nat.mod_self]))
-            · have hst := (hc_adj i).symm; convert hst using 2; exact Fin.ext (by dsimp only; rw [him, Nat.mod_self])
+            · have hst := (hc_adj i).symm; convert hst using 2 <;> exact Fin.ext (by dsimp only; rw [him, Nat.mod_self])
         · intro i _ j _ hEq
           by_cases hi : i.val + 1 < m <;> by_cases hj : j.val + 1 < m
           · rw [dite_eq_left hi, dite_eq_left hj, Prod.mk.injEq] at hEq; exact hEq.1
@@ -3003,8 +3003,8 @@ private lemma checkOffVKills_sound [DecidableEq V] {G : SimpleGraph V} {S : Fins
     have hmask_lt : ∀ r ∈ [u, v], r < 13 := fun r hr => by simp at hr; rcases hr with rfl | rfl <;> omega
     have hy_mask : ∀ i : Fin 13, i.val ∈ [u, v] → G.Adj y (c i) := fun i hi => by
       simp at hi; rcases hi with h1 | h2
-      · convert hyu using 2; exact Fin.ext h1
-      · convert hyv using 2; exact Fin.ext h2
+      · convert hyu using 2 <;> exact Fin.ext h1
+      · convert hyv using 2 <;> exact Fin.ext h2
     rcases hcase with ⟨_, hw⟩ | ⟨_, hc2C, hw⟩
     · exact checkForbCyc_sound hφ_inj hφ_mem
         (fun a b ha hb hf => adjWith1_marked_sound hmask_lt hc_adj hy_mask hu1 hv1 he1 ha hb hf) hnoForb hw
@@ -3597,7 +3597,7 @@ private lemma mark2_rotate_bound [DecidableEq V] {G : SimpleGraph V} [DecidableR
   intro i hi
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hi
   rcases hi with h0 | hd
-  · convert hxu using 2; apply Fin.ext; dsimp only; rw [h0, Nat.add_zero, Nat.mod_eq_of_lt u.isLt]
+  · convert hxu using 2 <;> (apply Fin.ext; dsimp only; rw [h0, Nat.add_zero, Nat.mod_eq_of_lt u.isLt])
   · convert hxv using 2; apply Fin.ext; dsimp only
     rw [hd, ← hdist, lCwDist_eq, Nat.add_mod_mod]
     have hu := u.isLt; have hv := v.isLt
@@ -4038,8 +4038,8 @@ private lemma twoMark_13_246_bound [DecidableEq V] {G : SimpleGraph V} [Decidabl
       ∀ i : Fin 13, i.val ∈ [p, q] → G.Adj y (c i) := fun p q hp hq i hi => by
     simp only [List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with h1 | h2
-    · convert hya using 2; exact Fin.ext (h1.trans hp)
-    · convert hyb using 2; exact Fin.ext (h2.trans hq)
+    · convert hya using 2 <;> exact Fin.ext (h1.trans hp)
+    · convert hyb using 2 <;> exact Fin.ext (h2.trans hq)
   rcases haU with ha2 | ha4 | ha6
   · rcases hb_cases with hb | hb | hb | hb
     · exact checkTwoMarkChordCert_sound (by decide) (by decide) (by decide) (by decide)
@@ -4097,8 +4097,8 @@ private lemma twoMark_13_08_bound [DecidableEq V] {G : SimpleGraph V} [Decidable
       ∀ i : Fin 13, i.val ∈ [p, q] → G.Adj y (c i) := fun p q hp hq i hi => by
     simp only [List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with h1 | h2
-    · convert hya using 2; exact Fin.ext (h1.trans hp)
-    · convert hyb using 2; exact Fin.ext (h2.trans hq)
+    · convert hya using 2 <;> exact Fin.ext (h1.trans hp)
+    · convert hyb using 2 <;> exact Fin.ext (h2.trans hq)
   rcases ha08 with ha0 | ha8
   · rcases hb_cases with hb | hb | hb | hb
     · exact checkTwoMarkChordCert_sound (by decide) (by decide) (by decide) (by decide)
@@ -4141,8 +4141,8 @@ private lemma twoMark_15_bound [DecidableEq V] {G : SimpleGraph V} [DecidableRel
       ∀ i : Fin 15, i.val ∈ [p, q] → G.Adj y (c i) := fun p q hp hq i hi => by
     simp only [List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with h1 | h2
-    · convert hya using 2; exact Fin.ext (h1.trans hp)
-    · convert hyb using 2; exact Fin.ext (h2.trans hq)
+    · convert hya using 2 <;> exact Fin.ext (h1.trans hp)
+    · convert hyb using 2 <;> exact Fin.ext (h2.trans hq)
   rcases haU with ha0 | ha2 | ha4 | ha6 | ha8
   · rcases hb_cases with hb | hb | hb | hb | hb | hb
     · exact checkTwoMarkChordCert_sound (by decide) (by decide) (by decide) (by decide)
@@ -5390,7 +5390,7 @@ private lemma bip6_add_edge_no_cycle {R : Fin 6 → Fin 6 → Prop} [DecidableRe
       rw [dite_eq_left (by omega), dite_eq_left hlt, dite_eq_left (by rw [hnext]; omega)]
       refine ⟨hpq i, ?_⟩
       have hst := hstep ⟨i.val, by omega⟩
-      convert hst using 2; exact Fin.ext (by dsimp only; exact hnext)
+      convert hst using 2 <;> exact Fin.ext (by dsimp only; exact hnext)
     · by_cases heq : i.val = j.val
       · have hnext : (i.val + 1) % 6 = j.val + 1 := by rw [Nat.mod_eq_of_lt (by omega)]; omega
         rw [dite_eq_left (by omega), dite_eq_right hlt, dite_eq_right (by rw [hnext]; omega)]
@@ -5401,7 +5401,7 @@ private lemma bip6_add_edge_no_cycle {R : Fin 6 → Fin 6 → Prop} [DecidableRe
       · rw [dite_eq_right (by omega), dite_eq_right hlt]
         have hfirst : R (p ⟨6 + j.val - i.val, by omega⟩) (q ⟨5 + j.val - i.val, by omega⟩) := by
           have hst := hstep ⟨5 + j.val - i.val, by omega⟩
-          convert hst using 2; exact Fin.ext (by dsimp only; omega)
+          convert hst using 2 <;> exact Fin.ext (by dsimp only; omega)
         by_cases hlast : i.val < 5
         · have hnext : (i.val + 1) % 6 = i.val + 1 := Nat.mod_eq_of_lt (by omega)
           rw [dite_eq_right (by rw [hnext]; omega)]
