@@ -5012,7 +5012,7 @@ private lemma r9_pair_sub_ne {S : Finset V} {a b c d : S}
   h (by simpa [Finset.image_insert, Finset.image_singleton] using congrArg (Finset.image Subtype.val) hEq)
 
 /-- One-dummy-row bipartite relation on `(Option P) × S` (`none` sees only `u, v`). -/
-private def r9Aug1 (P : Finset V) {S : Finset V} (R : SimpleGraph V) (u v : S) : Option P → S → Prop
+def r9Aug1 (P : Finset V) {S : Finset V} (R : SimpleGraph V) (u v : S) : Option P → S → Prop
   | some p, s => R.Adj p.1 s.1
   | none, s => s = u ∨ s = v
 
@@ -5096,7 +5096,7 @@ theorem bip_cycle_6_one_dummy_to_path {R : SimpleGraph V} {P S : Finset V}
       exact ⟨by dsimp only [pxs', rys']; rw [h1]; exact h.2, by dsimp only [pxs', rys']; rw [h2]; exact h.1⟩
 
 /-- Two-dummy-row bipartite relation on `(P ⊕ Fin 2) × S` (`inr 0` sees `{u1, v1}`, `inr 1` sees `{u2, v2}`). -/
-private def r9Aug2 (P : Finset V) {S : Finset V} (R : SimpleGraph V) (u1 v1 u2 v2 : S) : (P ⊕ Fin 2) → S → Prop
+def r9Aug2 (P : Finset V) {S : Finset V} (R : SimpleGraph V) (u1 v1 u2 v2 : S) : (P ⊕ Fin 2) → S → Prop
   | Sum.inl p, s => R.Adj p.1 s.1
   | Sum.inr ⟨0, _⟩, s => s = u1 ∨ s = v1
   | Sum.inr ⟨1, _⟩, s => s = u2 ∨ s = v2

@@ -679,7 +679,17 @@ private lemma skel3_ports_eq_sdiff [DecidableEq V] {id : Skel3Id} {φ : Fin id.n
   · rintro ⟨⟨i, rfl⟩, hni⟩
     exact ⟨i, by by_contra h; exact hni ((skel3_mem_nonports_iff hinj i).mpr h), rfl⟩
 
-/-- Bridge `Skel4Id.isSpokePair` to `cert_skel4_with_spoke` without mentioning private `memNatList`. -/
+/-- The Boolean list test `memNatList` decides membership. -/
+private lemma memNatList_mem {x : ℕ} {L : List ℕ} : memNatList x L = true ↔ x ∈ L := by
+  induction L with
+  | nil => simp [memNatList]
+  | cons y ys ih =>
+    rw [memNatList, List.mem_cons]
+    cases h : Nat.beq x y with
+    | true => simp [Nat.eq_of_beq_eq_true h]
+    | false => simp [ih, Nat.ne_of_beq_eq_false h]
+
+/-- Bridge `Skel4Id.isSpokePair` to `cert_skel4_with_spoke` with list membership in place of Boolean tests. -/
 private lemma skel4_with_spoke_of_isSpokePair [DecidableEq V] {R G : SimpleGraph V}
     [DecidableRel R.Adj] [DecidableRel G.Adj] (hRG : R ≤ G)
     {B : Finset V} {id : Skel4Id} {φ : Fin id.n → V}
@@ -693,7 +703,7 @@ private lemma skel4_with_spoke_of_isSpokePair [DecidableEq V] {R G : SimpleGraph
         (φ i ∈ skel4Nonports id φ → φ j ∈ skel4Nonports id φ → i = hv ∨ j = hv) ∧
         (r = 3 → φ i ∈ skel4Nonports id φ → i = hv)) := by
   have hsp_mem : (a.val ∈ id.mids ∧ b.val ∈ id.hubs) ∨ (b.val ∈ id.mids ∧ a.val ∈ id.hubs) := by
-    clear * - id a b hsp; revert a b hsp; cases id <;> decide
+    simpa only [Skel4Id.isSpokePair, Bool.or_eq_true, Bool.and_eq_true, memNatList_mem] using hsp
   have hrun : ∀ mv hv : Fin id.n, mv.val ∈ id.mids → hv.val ∈ id.hubs → R.Adj (φ mv) (φ hv) →
       ∃ hv' : Fin id.n, hv'.val ∈ id.hubs ∧ φ hv' ∈ skel4Nonports id φ ∧
         edgeCountIn R ((skel4Nonports id φ).erase (φ hv')) ≤ (if id.c = 10 then 1 else 2) ∧

@@ -4997,6 +4997,7 @@ private lemma f7_base5_m4 [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Ad
                   (fun z hz => by simp only [List.mem_cons, List.not_mem_nil, or_false] at hz; rcases hz with rfl | rfl | rfl | rfl <;> simp [Q4])
                   rfl (List.cons_ne_nil _ _) p hp q hq hpq hp0 h3q (Or.inr ⟨hdy_ge2, hne_y⟩)
 
+set_option maxHeartbeats 400000 in
 /-- Helper for `f7_base5`: classify longest path length 3 on `P5` (star or contradiction). -/
 private lemma f7_base5_m3 [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
     {S F : Finset V} (hFS : F ⊆ S) (hF7 : F.card = 7) (hEF20 : 20 ≤ edgeCountIn G F)

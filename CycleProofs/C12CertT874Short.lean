@@ -776,11 +776,11 @@ def Skel3Id.ports : Skel3Id → List Nat
 def Skel3Id.bound : Skel3Id → Nat
   | .w333 => 3 | .w334 => 5 | .w335 => 8 | .w344 => 8
 
-private def memNatList (x : Nat) : List Nat → Bool
+def memNatList (x : Nat) : List Nat → Bool
   | [] => false
   | y :: ys => match Nat.beq x y with | true => true | false => memNatList x ys
 
-private def isCycleStepFast (c a b : Nat) : Bool :=
+def isCycleStepFast (c a b : Nat) : Bool :=
   match Nat.ble (Nat.add a 1) c with
   | false => false
   | true =>
@@ -833,12 +833,12 @@ def Skel4Id.isSpokePair (id : Skel4Id) (a b : Nat) : Bool :=
   (memNatList a id.mids && memNatList b id.hubs) ||
   (memNatList b id.mids && memNatList a id.hubs)
 
-private def listGetNat : List Nat → Nat → Nat
+def listGetNat : List Nat → Nat → Nat
   | [], _ => 0
   | x :: _, 0 => x
   | _ :: xs, n + 1 => listGetNat xs n
 
-private def listGetRow : List (List Nat) → Nat → List Nat
+def listGetRow : List (List Nat) → Nat → List Nat
   | [], _ => []
   | r :: _, 0 => r
   | _ :: rs, n + 1 => listGetRow rs n
@@ -3120,6 +3120,21 @@ theorem cert_skel4_no_spoke [DecidableEq V] {H G : SimpleGraph V} [DecidableRel 
         (7 ≤ a.val ∧ a.val ≤ 10) ∧ (7 ≤ b.val ∧ b.val ≤ 10) := by decide
     exact hdec i j hne hi hj hL1 hnotSp
 
+/-- If every `H`-edge inside `N` has both ends in `T`, then `N` spans at most as many `H`-edges as `T`. -/
+private lemma edgeCountIn_le_of_adj_mem [DecidableEq V] {H : SimpleGraph V} [DecidableRel H.Adj]
+    {N T : Finset V} (h : ∀ u ∈ N, ∀ v ∈ N, H.Adj u v → u ∈ T ∧ v ∈ T) :
+    edgeCountIn H N ≤ edgeCountIn H T := by
+  have h1 := two_mul_edgeCountIn H N
+  have h2 := two_mul_edgeCountIn H T
+  have hsub : ((N ×ˢ N).filter fun p => H.Adj p.1 p.2) ⊆ (T ×ˢ T).filter fun p => H.Adj p.1 p.2 := by
+    intro p hp
+    obtain ⟨hprod, hH⟩ := mem_filter.mp hp
+    obtain ⟨hp1, hp2⟩ := mem_product.mp hprod
+    exact mem_filter.mpr ⟨mem_product.mpr (h p.1 hp1 p.2 hp2 hH), hH⟩
+  have hc := card_le_card hsub
+  change orderedEdgesIn H N ≤ orderedEdgesIn H T at hc
+  omega
+
 /-- Tripartite corollary for `2225` with no spoke in `H`: `edgeCountIn H (skel4Nonports .w2225 φ) ≤ 5`. -/
 theorem cert_skel4_no_spoke_2225_tripartite [DecidableEq V] {H G : SimpleGraph V} [DecidableRel H.Adj]
     (hHG : H ≤ G) {B A1 A2 A3 : Finset V} {φ : Fin Skel4Id.w2225.n → V}
@@ -3145,23 +3160,12 @@ theorem cert_skel4_no_spoke_2225_tripartite [DecidableEq V] {H G : SimpleGraph V
       interval_cases T.card <;> decide
     omega
   have hle : edgeCountIn H (skel4Nonports .w2225 φ) ≤ edgeCountIn H T := by
-    have h1 := two_mul_edgeCountIn H (skel4Nonports .w2225 φ)
-    have h2 := two_mul_edgeCountIn H T
-    have hsub : ((skel4Nonports .w2225 φ ×ˢ skel4Nonports .w2225 φ).filter fun p => H.Adj p.1 p.2) ⊆
-        (T ×ˢ T).filter fun p => H.Adj p.1 p.2 := by
-      intro p hp
-      obtain ⟨hprod, hH⟩ := mem_filter.mp hp
-      obtain ⟨hp1, hp2⟩ := mem_product.mp hprod
-      obtain ⟨i, hi, hiEq⟩ := mem_image.mp hp1
-      obtain ⟨j, hj, hjEq⟩ := mem_image.mp hp2
-      have hH' : H.Adj (φ i) (φ j) := by rw [hiEq, hjEq]; exact hH
-      have ⟨h7i, h7j⟩ := hsup i j (mem_filter.mp hi).2 (mem_filter.mp hj).2 hH'
-      refine mem_filter.mpr ⟨mem_product.mpr ⟨?_, ?_⟩, hH⟩
-      · rw [← hiEq]; exact mem_image.mpr ⟨i, mem_filter.mpr ⟨mem_univ _, h7i⟩, rfl⟩
-      · rw [← hjEq]; exact mem_image.mpr ⟨j, mem_filter.mpr ⟨mem_univ _, h7j⟩, rfl⟩
-    have hc := card_le_card hsub
-    change orderedEdgesIn H (skel4Nonports .w2225 φ) ≤ orderedEdgesIn H T at hc
-    omega
+    refine edgeCountIn_le_of_adj_mem fun u hu v hv hH => ?_
+    obtain ⟨i, hi, rfl⟩ := mem_image.mp hu
+    obtain ⟨j, hj, rfl⟩ := mem_image.mp hv
+    have ⟨h7i, h7j⟩ := hsup i j (mem_filter.mp hi).2 (mem_filter.mp hj).2 hH
+    exact ⟨mem_image.mpr ⟨i, mem_filter.mpr ⟨mem_univ _, h7i⟩, rfl⟩,
+      mem_image.mpr ⟨j, mem_filter.mpr ⟨mem_univ _, h7j⟩, rfl⟩⟩
   omega
 
 /-- **Section 10.6 Four-Mark Spoke-Present Soundness (`2224, 2225, 2234, 2324`):**

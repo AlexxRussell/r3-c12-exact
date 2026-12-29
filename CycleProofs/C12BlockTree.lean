@@ -317,7 +317,7 @@ private def addEdgeB (H : SimpleGraph V) (u v : V) (huv : u ≠ v) : SimpleGraph
   symm := ⟨fun _ _ h => by rcases h with h | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩; exact Or.inl h.symm; exact Or.inr (Or.inr ⟨rfl, rfl⟩); exact Or.inr (Or.inl ⟨rfl, rfl⟩)⟩
   loopless := ⟨fun x h => by rcases h with h | ⟨rfl, h⟩ | ⟨rfl, h⟩; exact h.ne rfl; exact huv h; exact huv h.symm⟩
 
-private def delEdgeB (H : SimpleGraph V) (a b : V) : SimpleGraph V where
+def delEdgeB (H : SimpleGraph V) (a b : V) : SimpleGraph V where
   Adj x y := H.Adj x y ∧ ¬ ((x = a ∧ y = b) ∨ (x = b ∧ y = a))
   symm := ⟨fun _ _ ⟨h1, h2⟩ => ⟨h1.symm, fun h => h2 (by rcases h with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> [exact Or.inr ⟨rfl, rfl⟩; exact Or.inl ⟨rfl, rfl⟩])⟩⟩
   loopless := ⟨fun _ ⟨h, _⟩ => h.ne rfl⟩
