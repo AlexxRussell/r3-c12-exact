@@ -1,6 +1,7 @@
 module
 
 public import CycleProofs.C1Bridge
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Combinatorics.SimpleGraph.Finite
 public import Mathlib.Combinatorics.SimpleGraph.Operations
 public import Mathlib.Data.Finset.Card
