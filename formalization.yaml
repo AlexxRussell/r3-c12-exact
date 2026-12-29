@@ -1,0 +1,115 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+
+project:
+  name: The three-colour Ramsey number of the twelve-cycle
+  description: The least order at which every three-colouring of the complete graph contains a
+    monochromatic twelve-cycle is 24. The second statement exhibits both the avoiding and the
+    forcing bounds directly on finite vertex sets.
+  authors:
+    - Alexander J. D. Russell
+  responsible_maintainers:
+    - Alexander J. D. Russell
+  license: MIT
+
+classification:
+  arxiv:
+    - math.CO
+  msc2020:
+    - 05D10
+    - 05C55
+    - 05C38
+
+sources:
+  - title: 'The Three-Colour Ramsey Number of the Twelve-Cycle: R₃(C₁₂) = 24'
+    authors:
+      - Alexander J. D. Russell
+    id: https://github.com/AlexxRussell/r3-c12-exact/blob/v1.0.0/paper/R3_C12_PAPER.pdf
+    location: v1.0.0, Section 1, main theorem and lower bound
+    type: paper
+    relationship: formalizes
+    author_endorsement: participated
+    note: The exact value R₃(C₁₂) = 24, including a colouring on 23 vertices and the universal
+      assertion on 24 vertices.
+  - title: Multicolor Ramsey numbers for paths and cycles
+    authors:
+      - Tomasz Dzido
+    id: Discussiones Mathematicae Graph Theory 25 (2005), 57-65
+    location: Even-cycle conjecture
+    type: paper
+    relationship: background
+    note: The conjectured formula gives 24 for twelve-cycles.
+
+related_formalizations:
+  - id: https://github.com/AlexxRussell/r3-c12-exact/tree/d9262081dd536a93865f245d3c5511cece94edd1/lean
+    relationship: builds-on
+    note: The original 51 project files include the two audit modules. Four long modules are split
+      along section boundaries. Both public targets use the exact raw types in RefereeAudit.
+  - id: https://github.com/google-deepmind/formal-conjectures/tree/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjecturesForMathlib/Combinatorics/SimpleGraph
+    relationship: builds-on
+    note: EdgeColouring and Ramsey supply the graph formulations used inside the proof.
+
+status:
+  scope: The exact value R₃(C₁₂) = 24, including a colouring on 23 vertices and the universal
+    assertion on 24 vertices.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  main_results:
+    - declaration: ThreeColourCycles.twelve_cycle_ramsey
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      literature_dependencies: []
+    - declaration: ThreeColourCycles.sharp_bounds
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: Assistance with proof search, computation, drafting and Lean formalization for
+        the original paper.
+    - method: agent
+      models:
+        - OpenAI GPT-6
+      tool_setup: Lean 4.37.1 module migration, Mathlib compatibility, comparison of statements
+        and build checks.
+  notes: Alexander J. D. Russell directed the work and takes responsibility for the mathematics
+    and formalization. The source archive records the original verification.
+
+fidelity:
+  divergences: Both statements use symmetric functions on ordered pairs. The diagonal is unrestricted.
+    The cycle is simple and need not be induced. This is the k = 6 case of the even-cycle question.
+
+review:
+  status: self-assessed
+  notes: The statements and proof sources were checked against the published release. The Solution
+    is built independently of the Challenge. No external human peer review of this port is claimed.
+
+alignment:
+  statements:
+    - source: Section 1, main theorem
+      lean: ThreeColourCycles.twelve_cycle_ramsey
+      module: Solution
+      status: proved
+      note: Least order forcing a monochromatic twelve-cycle under an injective embedding.
+    - source: Section 1, lower bound and main theorem
+      lean: ThreeColourCycles.sharp_bounds
+      module: Solution
+      status: proved
+      note: The witness on 23 vertices and the conclusion at 24, with adjacency given by the successor
+        modulo twelve.
