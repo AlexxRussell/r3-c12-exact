@@ -5053,7 +5053,7 @@ theorem bip_cycle_6_one_dummy_to_path {R : SimpleGraph V} {P S : Finset V}
       Fin.ext (by dsimp only; have := j.isLt; have := i0.isLt; omega)
     rw [hidx1] at hstep1
     refine ⟨hstep1, ?_⟩
-    convert hstep2 using 2; exact hidx2.symm
+    convert hstep2 using 2 <;> exact hidx2.symm
   have hends : (rys 0 = u ∧ rys 5 = v) ∨ (rys 0 = v ∧ rys 5 = u) := by
     have h5 := hradj 5; rw [hrxs5] at h5
     have h5L : rys 5 = u ∨ rys 5 = v := h5.1

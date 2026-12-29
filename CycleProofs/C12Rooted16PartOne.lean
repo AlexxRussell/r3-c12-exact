@@ -5286,18 +5286,18 @@ lemma f11_no_three_ports [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj
     by_cases hle : d1 ≤ d2
     · have ha1 : a = d1 := min_eq_left hle
       have hidx : (⟨a, by omega⟩ : Fin 11) = ⟨d1, hd1lt⟩ := Fin.ext ha1
-      rw [hidx]; convert (mem_filter.mp hi1M).2 using 1; exact hCR0_d i1
+      rw [hidx]; convert (mem_filter.mp hi1M).2 using 1 <;> exact hCR0_d i1
     · have ha2 : a = d2 := min_eq_right (by omega)
       have hidx : (⟨a, by omega⟩ : Fin 11) = ⟨d2, hd2lt⟩ := Fin.ext ha2
-      rw [hidx]; convert (mem_filter.mp hi2M).2 using 1; exact hCR0_d i2
+      rw [hidx]; convert (mem_filter.mp hi2M).2 using 1 <;> exact hCR0_d i2
   have hy_b : G.Adj y (CR0 ⟨b, by omega⟩) := by
     by_cases hle : d1 ≤ d2
     · have hb2 : b = d2 := max_eq_right hle
       have hidx : (⟨b, by omega⟩ : Fin 11) = ⟨d2, hd2lt⟩ := Fin.ext hb2
-      rw [hidx]; convert (mem_filter.mp hi2M).2 using 1; exact hCR0_d i2
+      rw [hidx]; convert (mem_filter.mp hi2M).2 using 1 <;> exact hCR0_d i2
     · have hb1 : b = d1 := max_eq_left (by omega)
       have hidx : (⟨b, by omega⟩ : Fin 11) = ⟨d1, hd1lt⟩ := Fin.ext hb1
-      rw [hidx]; convert (mem_filter.mp hi1M).2 using 1; exact hCR0_d i1
+      rw [hidx]; convert (mem_filter.mp hi1M).2 using 1 <;> exact hCR0_d i1
   have hyNC0 : ∀ r : Fin 11, y ≠ CR0 r := fun r => hyNC _
   have hF0 : ∀ r : Fin 11, CR0 r ∈ F := fun r => hFeq0 ▸ mem_image_of_mem CR0 (mem_univ r)
   have hdist0a : 3 ≤ cycDist 11 ⟨0, by omega⟩ ⟨a, by omega⟩ :=

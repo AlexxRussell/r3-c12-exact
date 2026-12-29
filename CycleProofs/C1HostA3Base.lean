@@ -843,7 +843,7 @@ private lemma a3_single_col_case4 {k : ℕ} (hk : 4 ≤ k)
       (hea2_0.symm ▸ hBa2)
       (fun i => h21 _ (hA2s_sub (hea2_mem i)) _ (hB1s_sub (heb1_mem _)))
       (fun i => h21 _ (hA2s_sub (hea2_mem _)) _ (hB1s_sub (heb1_mem _)))
-      (by convert hBxb1 using 2; exact heb1_last)
+      (by convert hBxb1 using 2 <;> exact heb1_last)
   -- 3. Otherwise one wing has ≥ 2 BLUE contacts with `z`, closing via `bip_cycle_of_kmm_plus_two_hubs`!
   · right
     push Not at hred_both hblue_both
