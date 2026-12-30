@@ -88,6 +88,11 @@ automation:
         - OpenAI GPT-6
       tool_setup: Lean 4.37.1 module migration, Mathlib compatibility, comparison of statements
         and build checks.
+    - method: agent
+      models:
+        - Anthropic Claude Opus 5.6
+      tool_setup: Completion of the port, with Mathlib compatibility repairs, two steps proved
+        without evaluation, and build checks.
   notes: Alexander J. D. Russell directed the work and takes responsibility for the mathematics
     and formalization. The source archive records the original verification.
 
